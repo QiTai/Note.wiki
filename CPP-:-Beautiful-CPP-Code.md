@@ -3,6 +3,7 @@
 + memset
 ```c++
 memset(_pIndx, 0, (nCol + 1) * sizeof(int));
+memcpy(_PIndx, rhs._pIndx, (_nCol + 1)*sizeof(int));
 ```
 
 + Int2Str, Str2Int, Float2Str, Str2Float 
