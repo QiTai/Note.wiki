@@ -1,4 +1,4 @@
-# Beautiful C++ Code!
+# Excellent C++ Code!
 
 + memset/memcpy
 ```c++
