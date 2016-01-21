@@ -323,3 +323,5 @@ void draw_all(Container& c) require Same_type<Value_type<Container>, Shape*>() {
 	for_each(c, [](Shape* p) { p->draw(); } );
 }
 ```
+
+
