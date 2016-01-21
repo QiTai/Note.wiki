@@ -29,8 +29,14 @@
 	  int main() {
 	     const string& name = getName(); // OK
 	     string & name = getName();      // Not OK
+             
+             const string&& name = getName(); //OK
+             string&& name = getName(); //also OK
 	  }
 	  ```
+     + Move constructor and move assignment operator
+          ```cpp
+          ```
 + More
 
 
