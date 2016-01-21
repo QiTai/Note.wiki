@@ -3,6 +3,10 @@
  + gcc -o main main.o Node.o
  + ./main
 
+# Compile C++ 11
+ + g++ -std=c++0x your_file.cpp -o your_program
+ + g++ -std=c++11 your_file.cpp -o your_program
+
 # Tar command
  + tar -jxv -f filename.tar.bz2 -C 欲解压缩的目录
  + tar -jtv -f filename.tar.bz2
