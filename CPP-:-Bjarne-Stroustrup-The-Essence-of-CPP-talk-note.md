@@ -147,7 +147,7 @@ Matrix res = a + b;
 + Define move a construtor for Matrix
 	+ don't copy, "steal the representation"
 
-+ Direct support in C++ 11: **Move Constructor** *To devel into* --->
++ Direct support in C++ 11: **Move Constructor** 
 ```cpp
 class Matrix {
 	Representation rep;
