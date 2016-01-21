@@ -19,7 +19,7 @@
 + Move Semantics
  * [C++11 Tutorial: Introducing the Move Constructor and the Move Assignment Operator](http://blog.smartbear.com/c-plus-plus/c11-tutorial-introducing-the-move-constructor-and-the-move-assignment-operator/)
 
- * [Move semantics and rvalue references in C++11](http://www.cprogramming.com/c++11/rvalue-references-and-move-semantics-in-c++11.html)
+ * [Move semantics and rvalue references in C++11](http://www.cprogramming.com/c++11/rvalue-references-and-move-semantics-in-c++11.html)*这篇文章写的很好*
      + 从函数中返回的值变量可以赋给const reference,但是不能赋给refrenece
 	  ```cpp
 	  string getName() {
@@ -35,8 +35,31 @@
 	  }
 	  ```
      + Move constructor and move assignment operator
-          ```cpp
-          ```
+     ```cpp
+     class ArrayWrapper {
+     	public:
+       		//move constructor
+           ArrayWrapper(ArraWrapper && other)
+           	: _p_vals(other._p_vals)
+            , _size(other.size) {
+            	other._p_vals = NULL;
+                other._size = 0;
+            }
+        private:
+        	int * _p_vals;
+            int _size;
+     };
+	
+		
+     ```
+     + **std::move** *change lvalue to rvalue, in order to call move constructor instead of copy constructor*
+     ```cpp
+	 ArrayWrapper (ArrayWrapper &&other)
+		 : _p_vals(other._p_vals)
+		 , _metadata(std::move(other._metadata)) {
+			other._p_vals = NULL;
+		}
+     ```
 + More
 
 
