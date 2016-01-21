@@ -324,4 +324,16 @@ void draw_all(Container& c) require Same_type<Value_type<Container>, Shape*>() {
 }
 ```
 
-
+### C++ Information ###
++ [wwww.isocpp.org](wwww.isocpp.org)
+ * The C++ Foundation's website
+ * Standards information, articles, user-group information
++ Bjarne Stroustrup
+ * A Tour of C++: All of C++ in 180 pages
+ * The C++ Programming Language (4th edition): All of C++ in 1300 pages
+ * Programming: Principles and Practice using C++(2nd edition)
+ * [www.stroustrup.com](www.stroupstrup.com): Pubulication list, C++ libraries, FAQs
++ The ISO Standards Committee site
+ * Search for "WG21"
+ * Ths ISO standard: All of C++ in 1300 pages of "standardese"
+ * All committee documents (incl. proposals)
