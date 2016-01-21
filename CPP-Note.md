@@ -8,10 +8,9 @@
 + default constructor: consts and references must be initialized, so a class including them cannot be default-constructed unless explicitly supply constructor.
 
   ```C++
-  struct X
-  {
-  const int a;
-  const int& r;
+  struct X {
+	  const int a;
+	  const int& r;
   }
   X x; //error
   ```
@@ -30,8 +29,8 @@
 	     const string& name = getName(); // OK
 	     string & name = getName();      // Not OK
              
-             const string&& name = getName(); //OK
-             string&& name = getName(); //also OK
+         const string&& name = getName(); //OK
+         string&& name = getName(); //also OK
 	  }
 	  ```
      + Move constructor and move assignment operator
