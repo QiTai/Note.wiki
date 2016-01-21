@@ -3,6 +3,7 @@
 #### C++ ####
 + Effective C++ (for 2nd)
 + More Effective C++ 
++ C++11 / C++14 new features
 + A Tour of C++
 
 ### Operating System ###
