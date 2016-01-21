@@ -20,16 +20,16 @@
  * [C++11 Tutorial: Introducing the Move Constructor and the Move Assignment Operator](http://blog.smartbear.com/c-plus-plus/c11-tutorial-introducing-the-move-constructor-and-the-move-assignment-operator/)
  * [Move semantics and rvalue references in C++11](http://www.cprogramming.com/c++11/rvalue-references-and-move-semantics-in-c++11.html)
  * 从函数中返回的值变量可以赋给const reference,但是不能赋给refrenece
-```cpp
-string getName() {
-   return "Alex";
-}
+ ```cpp
+ string getName() {
+    return "Alex";
+ }
 
-int main() {
-   const string& name = getName(); // OK
-   string & name = getName();      // Not OK
-}
-```
+ int main() {
+    const string& name = getName(); // OK
+    string & name = getName();      // Not OK
+ }
+ ```
 + More
 
 
