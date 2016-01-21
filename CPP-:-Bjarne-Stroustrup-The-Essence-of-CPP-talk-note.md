@@ -12,7 +12,7 @@ void f(int n, int x) {
  + garbage collection would not release non-memory resources
 
 ### Resource Handles and Pointers ###
-+ A `std::shared_ptr` releases its object at when the last shared_ptr to it is destoryed
++ A `std::shared_ptr` releases its object at when the last shared_ptr to it is destoryed **C++11**
 ```cpp
 void f(int n, int x) {
 	auto p = make_shared<Gadget>(n);					// manage that pointer!
@@ -21,12 +21,34 @@ void f(int n, int x) {
 	if (x < 200) return; 								// no leak
 	//...
 }
+
+//successful demo code
+#include <iostream>
+#include <memory>
+
+using std::cout;
+using std::endl;
+
+class A {
+public :
+    A(int i) : _i(i)	{ }
+    void getI()			{ cout << _i << endl; }
+    void addOne()		{ cout << ++_i << endl;}
+private :
+    int _i;
+};
+
+int main() {
+    auto p = std::make_shared<A>(3);
+    p->getI();
+    p->addOne();
+}
 ```
 + `shared_ptr` provides a form of garbage collection
 	* But I'm not sharing anything!
 
 
-+ A `std::unique_ptr` releases its object at when it goes out of scope
++ A `std::unique_ptr` releases its object at when it goes out of scope **C++14**
 ```cpp
 void f(int n, int x) {
 	auto p = make_unique<Gadget>(n);
