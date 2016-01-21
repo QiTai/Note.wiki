@@ -1,6 +1,6 @@
 # Beautiful C++ Code!
 
-+ memset
++ memset/memcpy
 ```c++
 memset(_pIndx, 0, (nCol + 1) * sizeof(int));
 memcpy(_PIndx, rhs._pIndx, (_nCol + 1)*sizeof(int));
