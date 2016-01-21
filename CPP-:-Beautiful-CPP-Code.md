@@ -1,5 +1,10 @@
 # Beautiful C++ Code!
 
++ memset
+```c++
+memset(_pIndx, 0, (nCol + 1) * sizeof(int));
+```
+
 + Int2Str, Str2Int, Float2Str, Str2Float 
 
 ```C++
