@@ -76,7 +76,8 @@ int string2int(const string& stringNum) {
 	return std::stoi(stringNum);
 }
 
-//II : atoi
+//II : atoi 
+#include <stdlib.h>
 int string2int(const string& stringNum) {
 	return atoi(stringNum.c_str());
 }
