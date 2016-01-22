@@ -1,10 +1,11 @@
 #Note
-```C++
-//-----------------------------------------------------------------
-//Item 6: Explicitly disallow the use of compiler-generated functions you don't want.
-//Two ways: (1)将相应的成员函数声明为private,并且不予实现
-//          (2)使用像Uncopyable这样的基类，如下
+#Note
 
+
+### Item 6: Explicitly disallow the use of compiler-generated functions you don't want. ###
+  +  将相应的成员函数声明为private,并且不予实现
+  +   使用像Uncopyable这样的基类，如下
+```C++
 class Uncopyable {
 protected:
 	Uncopyable() { }
@@ -17,10 +18,37 @@ private:
 class HomeForSale: private Uncopyable {
 
 };
+```
 
-//----------------------------------------------------------------
-//Item 17: Store newd objects in smart pointers in standalone statements.
 
+
+### Item 13: Use objects to manage resources. ###
+ + 把资源放进对象内，依赖C++的“析构函数自动调用机制”确保资源被释放。
+ + C++11中智能指针auto_ptr和shared_ptr.  
+```cpp
+#include <memory>
+void f() {
+	std::auto_ptr<Investment> pInv(createInvestment());
+}
+```
+ + 获得资源后立刻放进管理对象(RAII)(Resource Acquisition is Initialization)(资源取得时机便是初始化时机)
+ + 但是不能让多个auto_ptr指向同一对象，若通过copy构造函数或copy assignment操作符复制它们，原来auto_ptr会指向NULL,而复制的指针将取得资源唯一拥有权
+```cpp
+std::auto_ptr<Investment> pInv2(pInv); //此时pInv2指向对象，而pInv1为NULL
+pInv1 = pInv2;						   //此时pInv1指向对象，而pInv2为NULL
+```
+ + 但是STL容器要求其元素具有“正常”的复制行为，所以引入shared_ptr.
+```cpp
+void f() {
+	std::shared_ptr<Investment> pInv(createInvestment());
+	std::shared_ptr<Investment> pInv2(pInv1);  //pInv1和pInv2指向同一个对象
+	pInv1 = pInv2;  //无变化
+}					//pInv1和pInv2被销毁，所指向的对象也自动销毁		
+```
+
+
+### Item 17: Store newd objects in smart pointers in standalone statements. ###
+```cpp
 int priority();
 void processWidget(std::tr1::shared_ptr<Widget> pw, int priority);
 
@@ -62,6 +90,5 @@ int main() {
     processWidget(pw, priority());
 }
 
-//run it with -std=c++0x and get screen output "hello, shared_ptr!"
-
 ```
+ + run it with -std=c++0x and get screen output "hello, shared_ptr!"
