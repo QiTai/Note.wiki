@@ -144,7 +144,7 @@ Matrix operator+(const Matrix& a, const Matrix& b) {
 } 
 Matrix res = a + b;
 ```
-+ Define move a construtor for Matrix
++ Define move construtor for Matrix
 	+ don't copy, "steal the representation"
 
 + Direct support in C++ 11: **Move Constructor** 
