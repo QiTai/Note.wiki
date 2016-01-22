@@ -141,3 +141,74 @@ private:
 ```
 + 复制底部资源
 + 转移底部资源的拥有权，比如`auto_ptr` 奉行的宗旨
+
+
+### Item15: Provide access to raw resources in resources-managing classes###
++ 资源管理类很棒，但是很多API需要直接访问原始资源，如下
+```cpp
+int daysHeld(const Investment* pi);
+std::shared_ptr<Investment> pInv(createInvestment());
+int days = daysHeld(pInv); 			// wrong usage!
+```
++ 需要一个函数将RAII class对象(此例中的`std::shared_ptr` 转换为其所内含的原始资源，两种方法：
+**显示转换**和**隐式转换**
++ `std::shared_ptr`和`std::auto_ptr`都提供了get成员函数，用以显式转换
+```cpp
+int days = daysHeld(pInv.get());
+```
++ 几乎所有智能指针，包括`std::shared_ptr`和`std::auto_ptr`重载了指针取值操作符(`operator->`和`operator*`，允许隐式转换至底部原始指针
+```cpp
+class Investment {
+public:
+	bool isTaxFree() const;
+	...
+};
+Investment* createInvestment();
+std::shared_ptr<Investment> pi1(creatInvestment());
+bool taxable1 = !(pi1->isTaxFree());	//经由operator->访问资源
+std::auto_ptr<Investment> pi2(createInvestment());
+bool taxable2 = !((*pi2).isTaxFree());  //经由operator*访问资源
+```
+
++ RAII class example II
+```cpp
+FontHandle getFont();
+void releaseFont(FontHandle fh);
+class Font {
+public:
+	explicit Font(FontHandle fh)
+		: f(fh) { }
+	~Font() { releaseFont(f); }
+private:
+	FontHandle f;
+};
+```
++ 显示转换函数
+```cpp
+class Font {
+public:
+	FontHandle get() const { return f; }
+};
+```
++ 用法
+```cpp
+void changeFontSize(FontHandle f, int newSize); //C API
+Font f(getFont());
+int newFontSize;
+changeFontSize(f.get(), newFontSize);
+```
++ 隐式转换函数
+```cpp
+class Font {
+public:
+	operator FontHandle() const { return f; } //隐式转换函数
+};
+```
++ 用法
+```cpp
+Font f(getFont());
+int newFontSize;
+changeFontSize(f, newFontSize);
+```
+
++ 一般而言，**显示转换比较安全**，推荐使用显示转换
