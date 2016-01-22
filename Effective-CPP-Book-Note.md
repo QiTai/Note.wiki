@@ -2,7 +2,7 @@
 
 
 ### Item 6: Explicitly disallow the use of compiler-generated functions you don't want. ###
-  +  将相应的成员函数声明为private,并且不予实现
+  +  将相应的成员函数声明为`private`,并且不予实现
   +   使用像Uncopyable这样的基类，如下
 ```C++
 class Uncopyable {
@@ -23,7 +23,7 @@ class HomeForSale: private Uncopyable {
 
 ### Item 13: Use objects to manage resources. ###
  + 把资源放进对象内，依赖C++的“析构函数自动调用机制”确保资源被释放。
- + C++11中智能指针auto_ptr和shared_ptr.  
+ + C++11中智能指针`auto_ptr`和`shared_ptr`.  
 ```cpp
 #include <memory>
 void f() {
@@ -31,7 +31,7 @@ void f() {
 }
 ```
  + 获得资源后立刻放进管理对象(RAII)(Resource Acquisition is Initialization)(资源取得时机便是初始化时机)
- + 但是不能让多个auto_ptr指向同一对象，若通过copy构造函数或copy assignment操作符复制它们，原来auto_ptr会指向NULL,而复制的指针将取得资源唯一拥有权
+ + 但是不能让多个`auto_ptr`指向同一对象，若通过copy构造函数或copy assignment操作符复制它们，原来`auto_ptr`会指向`NULL`,而复制的指针将取得资源唯一拥有权
 ```cpp
 std::auto_ptr<Investment> pInv2(pInv); //此时pInv2指向对象，而pInv1为NULL
 pInv1 = pInv2;						   //此时pInv1指向对象，而pInv2为NULL
