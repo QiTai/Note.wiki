@@ -14,7 +14,6 @@ memcpy(_PIndx, rhs._pIndx, (_nCol + 1)*sizeof(int));
 #include <fstream>
 using std::string;
 using std::stringstream;
-using std::stoi;
 using std::stod;
 using std::ifstream;
 
@@ -72,9 +71,9 @@ string float2string(float val) {
 
 
 //------------------string2int--------------------------------
-//I : stoi
+//I : stoi c++11 feature
 int string2int(const string& stringNum) {
-	return stoi(stringNum);
+	return std::stoi(stringNum);
 }
 
 //II : atoi
