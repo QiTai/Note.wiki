@@ -212,3 +212,8 @@ changeFontSize(f, newFontSize);
 ```
 
 + 一般而言，**显示转换比较安全**，推荐使用显示转换
+
+### Item16: Use the same form in corresponding uses of new and delete###
++ C++标准库含有的`string`和`vector`等`template`,可将数组的需求降至几乎为0
++ `new`中用`[]`,则`delete`中也要用`[]`
+
