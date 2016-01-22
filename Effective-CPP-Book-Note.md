@@ -1,6 +1,4 @@
 #Note
-#Note
-
 
 ### Item 6: Explicitly disallow the use of compiler-generated functions you don't want. ###
   +  将相应的成员函数声明为private,并且不予实现
