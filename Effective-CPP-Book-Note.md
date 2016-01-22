@@ -32,6 +32,36 @@ processWidget(std::tr1::shared_ptr<Widget>(new Widget), priority());
 std::tr1::shared_ptr<Widget> pw(new Widget);
 processWidget(pw, priority());
 
+// runnable src demo
+#include <memory>
+#include <string>
+#include <iostream>
 
+using std::endl;
+using std::cout;
+using std::string;
+
+class Widget {
+    public:
+        Widget(string name) : _name(name) {    }
+        string getName() const { return _name; }
+    private:
+        string _name;
+};
+
+int priority() {
+    return 2;
+}
+
+void processWidget(std::shared_ptr<Widget> pw, int priority) {
+    cout << pw->getName() << endl;
+}
+
+int main() {
+    std::shared_ptr<Widget> pw (new Widget("hello, shared_ptr!") );
+    processWidget(pw, priority());
+}
+
+//run it with -std=c++0x and get screen output "hello, shared_ptr!"
 
 ```
