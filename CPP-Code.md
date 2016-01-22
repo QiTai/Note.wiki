@@ -95,14 +95,6 @@ string int2string(int val) {
 	return numStr;
 }
 
-//I : use itoa (got some problems)
-string int2string(int val) {
-	//char* intStr = itoa(val);
-	char* intStr;
-	itoa(val, intStr, 10)
-	return string(intStr);
-}
-
 //II : use stringstream; same as float2string
 string int2string(int val) {
 	stringstream ss;
@@ -111,7 +103,14 @@ string int2string(int val) {
 }
 
 //III : boost lexical_cast; same as float2string
-//IV  : C++ 11; std::to_string;
+
+//Bad idea : use itoa (got some problems)
+//It is neither part of the C nor C++ standard. You can take some care to identify the platforms that support it and use it conditionally, but why should you, when there are better solutions.
+string int2string(int val) {
+	char* intStr;
+	itoa(val, intStr, 10)
+	return string(intStr);
+}
 //--------------------------------------------------------------
 ```
 
