@@ -97,3 +97,47 @@ int main() {
 
 ```
  + run it with -std=c++0x and get screen output "hello, shared_ptr!"
+
+
+### Item 14: Think carefully about copying behavior in resource-managing classes ###
++ 对于非heap-based资源，就要建立自己的资源管理类
+```cpp
+void lock(Mutex* pm);
+void unlock(Mutex* pm);
+```
++ 为了确保不会忘记将一个锁住的Mutex解锁，建立一个类来管理锁
+```cpp
+class Lock {
+public:
+	explicit Lock(Mutex* pm) 
+		: mutexPtr(pm) {
+		lock(mutexPtr);
+	}
+	~Lock() {
+		unlock(mutexPtr);
+	}
+private:
+	Mutex* mutexPtr;
+}
+```
++ 以上已经符合RAII方式，但是如果Lock对象被复制，怎么办?
+```cpp
+Lock ml1(&m);
+Lock ml2(ml1);
+```
++ **禁止复制** _Refer to Item 6 for detail_
++ **对底层资源用“引用计数法"**,通常只要内含`std::shared_ptr`变量，RAII classes便可实现出reference-counting copying行为。但是`std::shared_ptr` 缺省行为是"引用次数为0时删除其所指物",但对于Mutex，我们只需要释放锁。
++ 幸运的是，`std::shared_ptr`允许制定"删除器"
+```cpp
+class Lock {
+public:
+	explicit Lock(Mutex* pm)
+		: mutexPtr(pm, unlock) {         //unlock即为之前定义的释放锁函数
+			lock(mutexPtr.get());
+		}
+private:
+	std::shared_ptr<Mutex> mutexPtr;
+};
+```
++ 复制底部资源
++ 转移底部资源的拥有权，比如`auto_ptr` 奉行的宗旨
