@@ -192,6 +192,8 @@ class Matrix {
 
 ### Range-for, auto, and move ###
 + As ever, what matters is how features work in combination
+
+Value_type :joy:
 ```cpp
 template<typename C, typename V>
 vector<Value_type<C>* > find_all(C& c, V v) 	//find all occurrences of v in c
