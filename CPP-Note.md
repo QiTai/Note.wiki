@@ -1,6 +1,6 @@
 # Note
 + 对父类的同名函数的访问：
-	* baseclassnaeme::访问基类同名函数或属性（*而Java中可以用super,C#中可以用base*）
+	* base class name::访问基类同名函数或属性（*而Java中可以用super,C#中可以用base*）
 + 继承:
 	* 实现机理：内存中包含了父类的所有内容（*除了虚函数*）
 + C++空类中自动创建的函数：
