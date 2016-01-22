@@ -105,7 +105,8 @@ string int2string(int val) {
 //III : boost lexical_cast; same as float2string
 
 //Bad idea : use itoa (got some problems)
-//It is neither part of the C nor C++ standard. You can take some care to identify the platforms that support it and use it conditionally, but why should you, when there are better solutions.
+//This function is not defined in ANSI-C and is not part of C++, but is supported by some compilers.
+//but why would we use this, if we have better ways!!!
 string int2string(int val) {
 	char* intStr;
 	itoa(val, intStr, 10)
