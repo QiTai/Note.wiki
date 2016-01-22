@@ -62,9 +62,10 @@ string float2string(float val) {
 	return lexical_cast<string>(val);
 }
 
-//III : C++ 11
+//III : C++ 11 feature
+#include <string>
 string float2string(float val) {
-	return to_string(val);
+	return std::to_string(val);
 }
 
 //-------------------------------------------------------------
@@ -87,7 +88,8 @@ int string2int(const string& stringNum) {
 //---------------------------------------------------------------
 
 //-------------------int2string--------------------------------
-//best way
+//best way c++11 feature
+#include <string>
 string int2string(int val) {
 	string numStr = std::to_string(val);
 	return numStr;
@@ -109,7 +111,7 @@ string int2string(int val) {
 }
 
 //III : boost lexical_cast; same as float2string
-//IV  : C++ 11; to_string;
+//IV  : C++ 11; std::to_string;
 //--------------------------------------------------------------
 ```
 
