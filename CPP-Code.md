@@ -9,46 +9,52 @@ memcpy(_PIndx, rhs._pIndx, (_nCol + 1)*sizeof(int));
 + Int2Str, Str2Int, Float2Str, Str2Float 
 
 ```C++
-#include <string>
-#include <stringstream>
-#include <fstream>
-using std::string;
-using std::stringstream;
-using std::stod;
-using std::ifstream;
-
-//for boost
-#include <boost/lexical_cast.hpp>
-using boost::lexical_cast;
-
 //----------------------string2double---------------------- 
+//Best: C++ 11 feature
+#include <string>
 double string2double(const string& stringNum) {
-	return stod(stringNum);
+	return std::stod(stringNum);
 }
 
-//I  : use atof
+//I : use atof (C function)
+#include <stdlib.h>
 double string2double(const string& stringNum) {
 	double tmp;
 	return atof(stringNum.c_str());
 }
+
 //II : use stringstream
+#include <stringstream>
+using std::stringstream
 double string2double(const string& stringNum) {
 	double tmp;
 	stringstream stream(stringNum);
 	stream >> tmp;
 	return tmp;
 }
+
 //III: use boost
+#include <boost/lexical_cast.hpp>
+using boost::lexical_cast;
 double string2double(const string& stringNum) {
 	return lexical_cast<double>(stringNum);
 }
-//IV : in C++ 11
-double string2double(const string& stringNum) {
-	return std::stod(stringNum);
-}
-//----------------------------------------------------------
+
 
 //-------------------float2string---------------------------
+//I: C++ 11 feature
+#include <string>
+string float2string(float val) {
+	return std::to_string(val);
+}
+
+//II : boost
+#include <boost/lexical_cast.hpp>
+using boost::lexical_cast;
+string float2string(float val) {
+	return lexical_cast<string>(val);
+}
+
 //I : use stringstream, unless you're worried about performance
 string float2string(float val) {
 	std::stringstream ss;
@@ -57,18 +63,6 @@ string float2string(float val) {
 	return s;
 }
 
-//II : boost
-string float2string(float val) {
-	return lexical_cast<string>(val);
-}
-
-//III : C++ 11 feature
-#include <string>
-string float2string(float val) {
-	return std::to_string(val);
-}
-
-//-------------------------------------------------------------
 
 
 //------------------string2int--------------------------------
@@ -77,7 +71,7 @@ int string2int(const string& stringNum) {
 	return std::stoi(stringNum);
 }
 
-//II : atoi 
+//II : atoi (C function)
 #include <stdlib.h>
 int string2int(const string& stringNum) {
 	return atoi(stringNum.c_str());
@@ -85,7 +79,6 @@ int string2int(const string& stringNum) {
 
 //III : stringstream; same string2double
 
-//---------------------------------------------------------------
 
 //-------------------int2string--------------------------------
 //best way c++11 feature
@@ -103,6 +96,8 @@ string int2string(int val) {
 }
 
 //III : boost lexical_cast; same as float2string
+#include <boost/lexical_cast.hpp>
+using boost::lexical_cast;
 
 //Bad idea : use itoa (got some problems)
 //This function is not defined in ANSI-C and is not part of C++, but is supported by some compilers.
@@ -113,7 +108,6 @@ string int2string(int val) {
 	itoa(val, intStr, 10)
 	return string(intStr);
 }
-//--------------------------------------------------------------
 ```
 
 + Miscellany
