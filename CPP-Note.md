@@ -66,8 +66,8 @@
 		+ 在cpp或h文件`include <boost/lexical_cast.hpp>`
 	* Linux
 		+ 下载boost包
+                + 在cpp或h文件`include <boost/lexical_cast.hpp>`
 		+ 在编译的时候在命令中添加`-I/home/charles/Software/boost_1_59_0/`,全部命令为
 		`g++ -o boost_practice boost_practice.cpp -I/home/charles/Software/boost_1_59_0/` 
-
 
 
