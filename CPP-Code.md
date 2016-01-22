@@ -106,7 +106,8 @@ string int2string(int val) {
 
 //Bad idea : use itoa (got some problems)
 //This function is not defined in ANSI-C and is not part of C++, but is supported by some compilers.
-//but why would we use this, if we have better ways!!!
+//But why would we use this, if we have better ways!!!
+//According to my test: VC2012 support this function, but if we run it by "g++ -std=c++0x", we fail!
 string int2string(int val) {
 	char* intStr;
 	itoa(val, intStr, 10)
