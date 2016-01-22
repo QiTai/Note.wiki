@@ -1,5 +1,6 @@
 #Note
 
+
 ### Item 6: Explicitly disallow the use of compiler-generated functions you don't want. ###
   +  将相应的成员函数声明为private,并且不予实现
   +   使用像Uncopyable这样的基类，如下
@@ -35,7 +36,7 @@ void f() {
 std::auto_ptr<Investment> pInv2(pInv); //此时pInv2指向对象，而pInv1为NULL
 pInv1 = pInv2;						   //此时pInv1指向对象，而pInv2为NULL
 ```
- + 但是STL容器要求其元素具有“正常”的复制行为，所以引入shared_ptr.
+ + 但是STL容器要求其元素具有“正常”的复制行为，所以引入`shared_ptr`.
 ```cpp
 void f() {
 	std::shared_ptr<Investment> pInv(createInvestment());
@@ -43,6 +44,12 @@ void f() {
 	pInv1 = pInv2;  //无变化
 }					//pInv1和pInv2被销毁，所指向的对象也自动销毁		
 ```
++ `auto_ptr`和`shared_ptr`两者在其析构函数做`delete`而不是`delete[]`,所以不要让它们管理动态分配的`array`.
+```cpp
+std::auto_ptr<std::string> aps(new std::string[10]);	//wrong usage;
+std::shared_ptr<int> spi(new int[1024]);				//wrong usage;
+```
++ 在c++11中，并没有特别针对“C++动态分配数组”而设计的智能指针，因为`vector`和`string`几乎总是可以取代动态分配.如果一定想用，参考`boost::scoped_array`和`boost::shared_array`.
 
 
 ### Item 17: Store newd objects in smart pointers in standalone statements. ###
