@@ -59,6 +59,15 @@
 			other._p_vals = NULL;
 		}
      ```
-+ More
++ Boost Library Usage
+	* VS2012
+		+ 下载boost包
+		+ 将工程属性->C/C++->常规->附加包目录中添加下载的boost包所在目录
+		+ 在cpp或h文件`include <boost/lexical_cast.hpp>`
+	* Linux
+		+ 下载boost包
+		+ 在编译的时候在命令中添加`-I/home/charles/Software/boost_1_59_0/`,全部命令为
+		`g++ -o boost_practice boost_practice.cpp -I/home/charles/Software/boost_1_59_0/` 
+
 
 
