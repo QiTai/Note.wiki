@@ -71,7 +71,7 @@ for (auto x : {1,2,4,5})
 2.3*5.3i	//"i" for "imaginary": a complex number
 4h+6min+3s 	//4 hours, 6 minutes, 3 seconds
 ```
-+ Can be used for **type-rich programming** *To Delve into*
++ Can be used for **type-rich programming** *To Delve into*:joy:
 ```cpp
 Speed s = 100m / 9s;
 Acceleration a1 = s / 9s;
