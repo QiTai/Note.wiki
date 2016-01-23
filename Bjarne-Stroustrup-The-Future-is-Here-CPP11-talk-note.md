@@ -6,6 +6,63 @@
 + Constexpr
 
 
+### Uniform initialization ###
++ You can use {}-initialization for all types in all contexts
+```cpp
+int a[] = {1, 2, 3};
+vector<int> v{1, 2, 3};
+vector<string> geek_heros = {
+	"Dahl", "Kernighan", "Mcllroy" };
+
+thread t {}; //default initialization
+			 //remember "thread t();" is a function declaration
+complex<double> z{1, 2}; //invokes constructor
+struct S {double x, y;} s {1, 2}; //no constructor(just initialize members)
+```
+
++ {}-initialization X{v} yields the same value of x in every context
+```cpp
+X x{a};
+X* p = new X{a};
+z = X{a};			//use as const
+ 
+void f(X);	
+f({a})				//function argument (of type X)
+X g() {
+	//...
+	return {a};     //function return value(funtion returning X)
+}
+Y::Y(a): X{a} {/*...*/}; //base class initializer
+```
+
+### auto ###
++ Deduce a type of an object from its initializer
+```cpp
+auto x = 1;  	// x is an int
+auto y = 1.2;   // y is a double
+```
++ Most useful when types gets hard to type or hard to know
+```cpp
+template<class C>
+void use(C& c) {
+	for (auto p = c.begin(); p != c.end(); ++p)
+		std::cout << *p << std::endl;
+}
+```
++ Curio: The oldest C++11 feature
+	* I implemented it in 1983/84
+
+### range-for ###
++ Make the simplest loops simpler
+```cpp
+template<class C>
+void use(C& c) {
+	for (auto x : c)
+		std::cout << x << std::endl;
+}
+for (auto x : {1,2,4,5})
+	test(x);
+```
 ### User-Defined Literals ###
 + Examples
 ```cpp
