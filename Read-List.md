@@ -5,6 +5,7 @@
 + More Effective C++ 
 + C++11 / C++14 new features
 + A Tour of C++
++ [CppCoreGuidelines](https://github.com/QiTai/CppCoreGuidelines)
 
 ### Operating System ###
 + Operating System Concepts
