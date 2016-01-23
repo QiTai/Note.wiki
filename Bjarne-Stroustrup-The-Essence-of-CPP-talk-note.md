@@ -16,6 +16,7 @@ void f(int n, int x) {
 ```cpp
 void f(int n, int x) {
 	auto p = make_shared<Gadget>(n);					// manage that pointer!
+        shared_ptr<Gadget> p{ new Gadget(n) };                                  //equal way!
 	//...
 	if (x < 100) throw std::runtime_error{"Wierd!"};	// no leak
 	if (x < 200) return; 								// no leak
