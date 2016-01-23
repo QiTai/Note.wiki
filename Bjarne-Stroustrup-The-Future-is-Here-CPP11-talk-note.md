@@ -265,7 +265,7 @@ auto x = *p;
 	+ presents an abstraction of the hardware to the programmer
 	+ can be the basis of other concurrency abstractions
 
-### Thread - pass argument and result *To Delve into* :joy:
+### Thread - pass argument and result
 ```cpp
 double* f(const vector<double>& v);
 double* g(const vector<double>& v);
@@ -280,7 +280,7 @@ void user(const vector<double>& some_vec) {
 	cout << res1 << ' ' << res2 << endl;
 ```
 
-### async() - pass argument and return result *To Delve into* :joy:
+### async() - pass argument and return result
 ```cpp
 double* f(const vector<double>& v);
 double* g(const vector<double>& v);
