@@ -1,4 +1,3 @@
-## Mordern C++
 ### Lower-level rules
 + Use `T*` or `owner<T*>` to designate a single object
 + Prefer initialization to assignment in constructors
@@ -213,3 +212,21 @@ void f(not_null<char*> p) {
 	+ Maintenance hazards
 	+ Verbosity
 
+### Rules, standards, and libraries
++ Could the GSL be part of the standard?
+	+ Maybe
+	+ The GSL is tiny and written in portable C++11
+	+ The GSL does not depend on other libraries
+	+ The GSL is similar to, but not identical to `boost::` and `experimental::` component
+
+
+ ### The basic C++ model is now complete
+ + C++ (using the guidelines) is type safe and resource safe
+	 + Which other language can claim that?
+	 + Have concepts
+	 + Eliminate dangling pointers
+	 + Eliminate resources leaks
+	 + Check for range errors
+	 + Check for `nullptr`
+
+### Question: *After 57:00*
