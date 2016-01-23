@@ -6,7 +6,7 @@
 + Constexpr
 
 
-### Uniform initialization ###
+### Uniform initialization ### *VS2012 doesn't support*
 + You can use {}-initialization for all types in all contexts
 ```cpp
 int a[] = {1, 2, 3};
@@ -35,7 +35,7 @@ X g() {
 Y::Y(a): X{a} {/*...*/}; //base class initializer
 ```
 
-### auto ###
+### auto ### *VS2012 support*
 + Deduce a type of an object from its initializer
 ```cpp
 auto x = 1;  	// x is an int
@@ -52,7 +52,7 @@ void use(C& c) {
 + Curio: The oldest C++11 feature
 	* I implemented it in 1983/84
 
-### range-for ###
+### range-for ### *VS2012 support*
 + Make the simplest loops simpler
 ```cpp
 template<class C>
@@ -63,7 +63,7 @@ void use(C& c) {
 for (auto x : {1,2,4,5})
 	test(x);
 ```
-### User-Defined Literals ###
+### User-Defined Literals ###  *VS2012 doesn't support*
 + Examples
 ```cpp
 "Hello"		//const char*
@@ -82,9 +82,46 @@ Acceleration a2 = s;			//error : unit mismatch
 complex<double> operator"" i(long double d) { return {0,d}; }
 ```
 
-###  General constant expressions ###
+###  General constant expressions ### *VS2012 doesn't support*
++ *To Delve into :joy:*
 + Think
 	* ROM
 	* concurrency
 	* Compile-time computation (performance, compactness) 
 	* Type safety(reliability, maintainability)
+```cpp
+constexpr int abs(int i) { return (0 <= i) ? i : -i; }
+struct  Point {
+	int x, y;
+	constexpr Point(int xx, int yy) : x{xx}, y{yy} { } //"literal type"
+};
+
+constexpr Point p1{1, 2};		//must be evaluated at compile time: ok
+constexpr Point p2{p1.y, abs(x)}; //ok?: is x is a constant expression?
+```  
+
+### Simplify Resource management and error handling ###
++ Resources
+	* A resource is something you acquire and must release (like file handle, lock, socket, other than memory)
+		* Release can (and should be implicit)
+	* Never leak a resource
++ RAII
+	* Simplify code structure
+	* Integrate resource management and error handling
++ Move
+	* Simplify interfaces
+	* Dont' waste cycles
+
+### C++ Basics ###
+**value**	| `int, double, complex<double>, Date, ... `
+-------	    |         -------
+**handle**  | 	`vector, string, thread, Matrix, ...`
+
+handle ---> value
+
++ Objects can be composed by simple concatenation:
+	* Arrays
+	* Classes/structs
++ If you understand **int** and **vector**, you understand C++
+	* The rest is "details" (1300 pages of details)
+ 
