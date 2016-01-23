@@ -192,6 +192,7 @@ class Matrix {
 
 ### Template aliaes
 ```cpp
+// don't get through
 template<typename Iter>
 using Value_type<T> = typename std::iterator_traits<For>::value_type;
 ```
