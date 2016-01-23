@@ -17,6 +17,7 @@
  + [The Definitive C++ Book Guide and List](http://stackoverflow.com/questions/388242/the-definitive-c-book-guide-and-list)
  + [Hoogle](https://www.haskell.org/hoogle/)
  + [编译型语言,解释型语言,静态类型语言,动态类型语言](http://www.tuicool.com/articles/EJbQ32)
+ + [compiler support for C++11/14](http://en.cppreference.com/w/cpp/compiler_support)
  
 ## Database
  + ElasticSearch 
