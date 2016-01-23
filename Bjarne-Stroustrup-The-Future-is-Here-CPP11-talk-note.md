@@ -6,7 +6,7 @@
 + Constexpr
 
 
-### Uniform initialization ### *VS2012 doesn't support*
+### Uniform initialization  *VS2012 doesn't support*
 + You can use {}-initialization for all types in all contexts
 ```cpp
 int a[] = {1, 2, 3};
@@ -35,7 +35,7 @@ X g() {
 Y::Y(a): X{a} {/*...*/}; //base class initializer
 ```
 
-### auto ### *VS2012 support*
+### auto  *VS2012 support*
 + Deduce a type of an object from its initializer
 ```cpp
 auto x = 1;  	// x is an int
@@ -52,7 +52,7 @@ void use(C& c) {
 + Curio: The oldest C++11 feature
 	* I implemented it in 1983/84
 
-### range-for ### *VS2012 support*
+### range-for  *VS2012 support*
 + Make the simplest loops simpler
 ```cpp
 template<class C>
@@ -63,7 +63,7 @@ void use(C& c) {
 for (auto x : {1,2,4,5})
 	test(x);
 ```
-### User-Defined Literals ###  *VS2012 doesn't support*
+### User-Defined Literals   *VS2012 doesn't support*
 + Examples
 ```cpp
 "Hello"		//const char*
@@ -82,7 +82,7 @@ Acceleration a2 = s;			//error : unit mismatch
 complex<double> operator"" i(long double d) { return {0,d}; }
 ```
 
-###  General constant expressions ### *VS2012 doesn't support*
+###  General constant expressions  *VS2012 doesn't support*
 + *To Delve into :joy:*
 + Think
 	* ROM
