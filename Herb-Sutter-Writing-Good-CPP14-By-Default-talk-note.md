@@ -58,7 +58,7 @@ void caller() {
 	f({things, 10});     //compile-time error
 ```
 
-### unique_ptr bug?
+### About unique_ptr 
 ```cpp
 unique_ptr<A> myFunc() {
 	unique_ptr<A> pa(new A());
@@ -67,6 +67,8 @@ unique_ptr<A> myFunc() {
 const A& rA = *myFunc();
 use(rA);
 ```
++ This way of coding would not report error by VS2012 and VS2015, but rA will not get as what we want. And What Herb Sutter shows is making the compiler report error when we assign a temporary variable to rA.
+
 + right way *tested by me*
 ```cpp
 unique_ptr<A> myFunc() {
