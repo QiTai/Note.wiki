@@ -58,6 +58,29 @@ void caller() {
 	f({things, 10});     //compile-time error
 ```
 
+
+### Lifetime safety overview
++ GSL types, aliases, concept
+	+ Indirection concept:
+		+ Owner (can't dangle): `owner<>, containers, smart pointers,...`
+		+ Pointer(could dangle): *, &, iterators, array_view/string_view, ranges
+		+ `not_null<T>`: Wraps any Indirection and enforces non-null
+	+ `owner<>`: Alias, ABI-compatible, building block for smart ptrs, containers
+		+ Mainly `owner<T*>`
++ Rules
+	+ Prefer to allocate heap objects using **make_unique/make_shared or containers**;
+	+ Otherwise, use `owner<>` for source/layout compatibility with old code. Each non-null `owner<>` must be deleted exactly once, or moved.
+	+ Never dereference a null or invalid Pointer.
+	+ Never allow an invalid Pointer to escape a function.
+
+
+### Principles
++ Pointer parameters are valid for the function call & independent by default
+	+ Enforced in the caller: Prevent passing a Pointer the callee could invalidate
++ A Pointer returned from a function is derived from its inputs by default
+	+ Enforced in the callee
+
+
 ### About unique_ptr 
 ```cpp
 unique_ptr<A> myFunc() {
