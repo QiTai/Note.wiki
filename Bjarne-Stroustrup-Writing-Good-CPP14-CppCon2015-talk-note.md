@@ -212,6 +212,33 @@ void f(not_null<char*> p) {
 	+ Maintenance hazards
 	+ Verbosity
 
+### Misuses of smart pointers
++ "Smart pointers" are popular
+	+ To represent ownership
+	+ To avoid dangling pointers.
++ “Smart pointers" are overused
+	+ Can be expensive e.g. `shared_ptr`
+	+ Can mess up interfaces otherwise simple functions
+	+ Often, we don't need a pointer
+		+ Scoped objects
+		+ We need pointers
+			+ For OO interfaces
+			+ When we need to change the object referred to
++ Don't use ownership pointers unless you change ownership
++ *The following code :joy:*
+```cpp
+void f(X *);
+void g(shared_ptr<X>);
+unique_ptr<X> h(unique_ptr<X>);
+
+void use() {
+	auto p = make_shared<X>{};
+	f(p.get());
+	g(p);
+	auto q = h(make_unique<X>(p.get()));
+	q.release();
+```
+
 ### Rules, standards, and libraries
 + Could the GSL be part of the standard?
 	+ Maybe
