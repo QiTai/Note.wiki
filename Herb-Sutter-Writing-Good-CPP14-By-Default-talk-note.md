@@ -1,3 +1,5 @@
+## Writing Good C++14... *By Default*
+
 ### Already Available: "Not Your Father's C++"
 + C++ 98 code
 ```cpp
@@ -28,8 +30,39 @@ for (auto &s : v) {
 + Safe: including exception-safe. No need for "delete", leverage automatic lifetime management.
 + Fast: As fast as ever. Sometimes faster(e.g. thanks to move semantics, constexpr)
 
+### Type safety overview
++ GSL Types
+	+ `byte`: Raw memory, *not* char
+	+ `variant<...Ts>`: contains one object at a time ("tagged union")
++ Rules:
+	+ Don't use `reinterpret_cast`
+	+ Don't use `statci_cast` downcasts. Use `dynamic_cast` instead.
+	+ Don't use `const_cast` to cast away `const`
+	+ Don't use C-style (T) expression casts that would perform a `reinterpret_cast, static_cast, dynamic_cast, or const_cast`
+	+ Don't use a local variable before it has been initialized.
+	+ Always initialize a member variable
+	+ Avoid accessing members of raw unions. Prefer variant instead.
+	+ Avoid reading from varargs or passing vararg arguments. **Prefer variadic template parameters instead.**:joy:(*to delve*)
 
 ### Bounds safety overview
++ GSL types
+	+ `array_view<T, Extents>`: A view of contiguous T objects, **replaces (*, len)**
+	+ `string_view<CharT, Extent>`: Convenience alias for a 1-D `array_view`
+	+ Note: `array_view` and `not_null` are the **only GSL type** with any run-time work
++ Rules
+	+ Don't use pointer arithmetic. Use array_view instead;
+	+ Only index into arrays using constant expressions.
+	+ Don't use array-to-pointer decay.
+	+ Don't use std::functions and types that are not bounds-checked.
+
+### Using types in/with old code
++ New types interoperate cleanly with existing code, so you adopt them incrementally,.
+```cpp
+std::vector<int>& vec; f(vec);       |--     
+int* p; size_t len;    f({p, len});  |--  -->void f(array_view<int> av);
+std::array<int>& arr;  f(arr);       |--  
+```
+
 + before
 ```cpp
 void f(_In_reads_(num) Thing* things, unsigned count) {
@@ -43,7 +76,7 @@ void caller() {
 	f(things, 5);
 	f(things, 30);     //wrong size
 ```
-+ after *don't run through in VS2012*
++ after *don't run because doesn't have array_view:joy:*
 ```cpp
 void f(array_view<const Thing> things) {
 	unsigned totalSize = 0;
