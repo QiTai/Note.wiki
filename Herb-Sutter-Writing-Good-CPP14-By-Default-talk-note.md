@@ -90,7 +90,7 @@ use(*rA);
 ### Calling Functions: Parameter lifetimes
 + In callee, assume Pointer params are valid for the call, and independent
 + In caller, enfore no arguments that we know the callee can invalidate
-+ The following code :joy: *to delve into*
++ The following code : will be OK in VS2012 and VS2015, but Sutter want the compiler to point the error, because Sutter wants us to write good C++14 by default!
 ```cpp
 void f(int*);
 void g(shared_ptr<int>&, int*);
