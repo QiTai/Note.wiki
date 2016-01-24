@@ -237,6 +237,7 @@ void use() {
 	g(p);
 	auto q = h(make_unique<X>(p.get()));
 	q.release();
+}
 ```
 
 ### Rules, standards, and libraries
