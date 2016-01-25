@@ -6,7 +6,7 @@
 + Constexpr
 
 
-### Uniform initialization  *VS2012 doesn't support*
+### Uniform initialization  *VS2012 doesn't support;* *VS2015 support*
 + You can use {}-initialization for all types in all contexts
 ```cpp
 int a[] = {1, 2, 3};
@@ -64,6 +64,7 @@ for (auto x : {1,2,4,5})
 	test(x);
 ```
 ### User-Defined Literals   *VS2012 doesn't support*
+*VS2015 doesn't support either*
 + Examples
 ```cpp
 "Hello"		//const char*
@@ -82,7 +83,7 @@ Acceleration a2 = s;			//error : unit mismatch
 complex<double> operator"" i(long double d) { return {0,d}; }
 ```
 
-###  General constant expressions  *VS2012 doesn't support*
+###  General constant expressions  *VS2012 doesn't support;* *VS2015 support*
 + *To Delve into :joy:*
 + Think
 	* ROM
