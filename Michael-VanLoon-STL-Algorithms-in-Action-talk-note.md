@@ -230,3 +230,149 @@ v.erase(
 		      [](const Foo& foo) { return foo.expired; });
 	v.end());
 ```
+
+### Know your sorts
++ `sort`
+	+ In some cases, may be more efficient than stable_sort, since equivalent items can be rearranged at sort's direction
+	+ Sorts in place
++ `stable_sort`
+	+ Order of equivalent items preserved
+	+ Sorts in place
++ `partial_sort`
+	+ There is no stable version of `partial_sort`
++ `partial_sort_copy`
+	+ Sorts specified subset of an input sequence, emitting to an output sequence
+```cpp
+sort(v.begin(), v.end(), [](const Person& a, const Person& b) { return a.middle < b.middle; });
+stable_sort(v.begin(), v.end(), [](const Person& a,const Person& b) { return a.first < b.first; });
+```
+
+### Know your `sorta-sorts`
++ `partition`
++ `stable_partition`
++ `partition_copy`
++ `nth_element`
+```cpp
+vector<int> v{ 12, 89, 31, 18, 7 };
+vector<int>::iterator part_it = partition(v.begin(), v.end(),
+	[](const int i) { return i < 50; });
+
+partition_copy(v.begin(), v.end(), back_inserter(smaller), back_inserter(larger), [](const int i) { return i < 50; });
+```
+
+```cpp
+vector<int> v{ 12, 2, 89, 78, 7, 72, 69 };
+const size_t nth = v.size() / 2;
+nth_element(v.begin(), v.begin() + nth, v.end());
+```
+### `partial_sort` vs. `nth_element + sort`
+```cpp
+partial_sort(vec.begin(), 
+			 vec.begin() + 20,
+			 vec.end(),
+			 greater<int64_t>());
+//-------------------------------
+nth_element(vec.begin(), 
+			vec.begin() + 20,
+			vec.end(),
+			greater<int64_t>());
+sort(vec.begin(), vec.begin() + 20, greater<int64_t>());
+```
+
+### `rotate`
++ Moves elements specified in a source range to destination position, while moving displaced items to source position
++ Simple way to move one or more elements from one position in a container to another without using erase and insert
++ Technically, this is a left rotate
++ `rotate` moves element in the sequence in-place
++ Requires:
+	+ [first, middle) and [middle, last) are valid ranges
+	+ i.e. first <= middle <= last
+```cpp
+// not so good way
+vector<int> v = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
+vector<int>::iterator it = v.begin() + 2;
+int i = *it;
+v.erase(it);
+
+vector<int>::iterator it2 = v.begin() + 6 - 1;
+v.insert(it2, i);
+// better way
+vector<int>::iterator it = v.begin() + 2;
+vector<int>::iterator it2 = v.begin() + 6;
+rotate(it, it + 1, it2);
+```
+
+### `rotate` GCC's definition
++ Rotate the elements of the range `[first, last)` by `(middle - first)` positions so that the elements at middle is moved to first, the element at `middle + 1` is moved to `first + 1` and so on for each element in the range.
++ This effectively swaps the ranges `[first, middle)` and `[middle, last)`.
+
+
+
+### `slide`(move range of elements to new position)
++ What if you wanted to implement an algorithm that would move a range to a point in either direction without worrying about iterator ordering?
++ For example, move a range of selected GUI items to a new position in a list.
++ When using `rotate`, it is important to get the order of iterators correct:
+`first <= middle <= last`
++ Bonus: return a pair indicating destination range of relocated elements
++ Sean Parent, "C++ Seasoning"
+```cpp
+template <typename I> // I models RandomAccessIterators
+auto slide(I f, I l, I p) -> pair<I, I> {
+	if (p < f)
+		return { p, rotate(p, f, l) };
+	if (l < p) 
+		return { rotate(f, l, p), p };
+	return { f, l };
+}
+```
+ 
+ ### `gather` (gather multiple elements around a point)
+ + What if you wanted to implement an algorithm that would allow a scattered selection of elements to be gathered to a specific location?
+ +  For example, move a range of scattered multi-thread GUI items to a new position in a list, gathered together.
+ + How can you gather diverse elements to a single location without loops and special-casing code?
+ + Bonus: return a pair indicating destination range of relocated elements. 
+
++ Break the problem into two pieces:
+	+ The sequence before the destination position
+	+ The sequence after the destination position
+```cpp
+template <typename I,	// models BiderectionalIterator
+		  typename S>   // models UnaryPredicate
+auto gather(I f, I l, I p, S s) -> pair<I, I> {
+	return { stable_partition(f, p, notl(s)),
+			 stable_partition(p, l, s) };
+}
+```
+
+### `set_difference`
++ process configuration updates
++ Scenario: you store some configuration information in an ordered container
++ You receive updated configuration on a regular basis
++ You want to quickly determine what has changed: i.e. what new items have been added, and what items have been removed
+```cpp
+set<string> current { "one", "two", "three", "four", "five" };
+set<string> update { "one", "three", "four", "six", "seven" };
+vector<string> new_items, removed_items;
+set_difference(current.begin(), current.end(), 
+			   update.begin(), update.end(),
+			   back_inserter(removed_items));
+remove_config(remove_items);
+set_difference(update.begin(), update.end(),
+			   current.begin(), current.end(),
+			   back_inserter(new_items));
+add_config(new_items);			   
+```
+
+### Coming soon to a compiler near you
++ Parallel algorithm
++ Current experimental, proposed for a future release
++ In the `std::experimental::parallel` namespace
++ Have the same interfaces as standard algorithms
++ Controlled by use of parallelism `execution_policy`
++ See the Parallelism Technique Specification for more info
+
+### https://f5.com/about-us/careers
+### michaelv@codeache.net
+### http://codeache.net
+
+
