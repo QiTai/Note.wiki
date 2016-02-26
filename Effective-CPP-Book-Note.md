@@ -217,3 +217,27 @@ changeFontSize(f, newFontSize);
 + C++标准库含有的`string`和`vector`等`template`,可将数组的需求降至几乎为0
 + `new`中用`[]`,则`delete`中也要用`[]`
 
+### Item39: Use private inheritance judiciously ###
++ 由`private base class`继承而来的所有成员，在derived class中都会变成`private`属性,所以`private`继承意味着implemented-in-terms-of而不是is-a关系
++ 尽量用复合，必要时（当要访问`protected`成员和重写`virtual`函数时)才使用`private`继承，无论什么时候，只要可以，你还是应该选择复合
+```cpp
+class Timer {
+public:
+	explicit Timer(int tickFrequency);
+	virtual void onTick() const;
+};
+// one way 
+class Widget : private Timer {
+private:
+	virtual void onTick() const;
+}
+// another way using composition
+class Widget {
+private:
+	class WidgetTimer: public Timer {
+	public:
+		virtual void onTick() const;
+	};
+	WidgetTimer timer;
+};
+```
