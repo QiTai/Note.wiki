@@ -226,6 +226,7 @@ public:
 };
 ```
 + 藉由Non-Virtual Interface手法实现**Template Method**模式
+	+ 令客户通过public non-virtual 成员函数间接调用private virtual函数，称为non-virtual interface(NVI)手法,是所谓**Template Method设计模式**的一个独特表现方式。
 ```cpp
 class GameCharacter {
 public:
@@ -241,7 +242,52 @@ private:
 	}
 };
 ```
-* 令客户通过public non-virtual 成员函数间接调用private virtual函数，称为non-virtual interface(NVI)手法
+* 藉由Function Pointers实现**Strategy模式**
+```cpp
+class GameCharacter;
+int defaultHealthCalc(const GameCharacter& gc);
+class GameCharacter {
+public:
+	typedef int (*HealthCalcFunc)(const GameCharacter&);
+	explicit GameCharacter(HealthCalcFunc hcf = defaltHealthCalc) :
+		healthFunc(hcf) { }
+	int healthValue() const { return healthFunc(*this); }
+private:
+	HealthCalcFunc healthFunc;
+};
+```
+* 藉由tr1::function完成**Strategy模式**
+```cpp
+class GameCharacter;
+int defaultHealthCalc(const GameCharacter& gc);
+class GameCharacter {
+public:
+	typedef std::tr1::function<int (const GameCharacter&)> HealthClcFunc;
+	explicit GameCharacter(HealthCalcFunc hcf = defaltHealthCalc) :
+		healthFunc(hcf) { }
+	int healthValue() const { return healthFunc(*this); }
+private:
+	HealthCalcFunc healthFunc;
+};
+```
++ 古典**Strategy模式**
+```cpp
+class GameCharacter;
+class HealthCalcFunc {
+public:
+	virtual int calc(const GameCharacter& gc) const { ... }
+};
+
+HealthCalcFunc defaultHealthCalc;
+class GameCharacter {
+public:
+	explicit GameCharacter(HealthCalcFunc& phcf = &defaultHealthCalc) :
+		pHealthCalc(phcf) { }
+	int healthValue() const { return pHealthCalc->calc(*this); }
+private:
+	HealthCalcFunc* pHealthCalc;
+};
+```
 
 
 ### Item39: Use private inheritance judiciously ###
