@@ -1,3 +1,6 @@
+#Bitbucket
+ + When git clone at bitbucket failed:
+  * ssh -T git@bitbucket.org
 #Note
  + Reverting Working Copy to Most Recent Commit
   * git reset --hard HEAD
