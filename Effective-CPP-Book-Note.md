@@ -218,6 +218,7 @@ changeFontSize(f, newFontSize);
 + `new`中用`[]`,则`delete`中也要用`[]`
 
 ### Item35: Consider alternatives to virtual functions
++ **目标：**不同人物以不同的方式来计算健康指数
 + 最传统的方法
 ```cpp
 class GameCharacter {
