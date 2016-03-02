@@ -30,6 +30,12 @@
  + For .c 
   * 直接gcc编译
 
+# Check Linux version
+ + cat /etc/issue
+
+# Check Linux's bit 
+ + getconf LONG_BITG
+
 # Miscellany
  + nautilus --> open "Home" directory in Xwindow.
  
