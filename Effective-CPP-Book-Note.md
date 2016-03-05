@@ -217,6 +217,50 @@ changeFontSize(f, newFontSize);
 + C++标准库含有的`string`和`vector`等`template`,可将数组的需求降至几乎为0
 + `new`中用`[]`,则`delete`中也要用`[]`
 
+## Inheritance and Object-Oriented Design
+
+### Item32: Make sure public inheritance models "is-a"
++ 好的接口可以防止无效的代码通过编译，因此你应该宁可采取"在编译期拒绝企鹅飞行"的设计，而不是"只在运行期才能侦测它们"的设计
++ public继承主张，能够施行于base class对象身上的**每件事情**，也可以施行于derived class对象身上！
+
+### Item33: Avoid hiding inherited names
++ C++的名称遮掩规则（name-hiding rules)所做的唯一一件事情：遮掩名称。至于其他(参数类型，函数返回类型，函数是否virtual),并不重要。
++ derived classes内的名称会遮掩base classes内的名称。在public继承下从来没有人希望如此。
++ 为了让遮掩的名称再见天日，可使用using声明式或转交函数(forwarding functions)
+
+### Item34: Differentiate between inheritance of interface of implementation
++ 声明一个`pure virtual`函数的目的是为了让`derived classes`只继承函数接口。（但是注意：`pure virtual`函数可以有定义的）
++ 声明简朴的`impure virtual`函数的目的，是为了让`derived classes`继承该函数的接口和缺省实现
++ 切断"`virtual`函数接口"和"缺省实现"之间的连接
+```cpp
+class Airplane {
+public:
+	virtual void fly(const Airport& destination) = 0;
+};
+void Airplane::fly(const Airport& destination) { 
+	// pure function implementation 
+}
+class ModelA : public Airplane {
+public: 
+	virtual void fly(const Airport& destination) {
+		Airplane::fly(destination);
+	}
+};
+class ModelB : public Airplane {
+public:
+	virtual void fly(const Airport& destination) {
+		Airplance::fly(destination);
+	}
+};
+class ModelC : public Airplane {
+public:
+	virtual void fly(const Airport& destination) {
+		// implementation from ModelC
+	}
+};
+```
++ 声明`non-virtual`函数的目的是为了令derived classes继承函数接口及一份强制性实现
+
 ### Item35: Consider alternatives to virtual functions
 + **目标：**不同人物以不同的方式来计算健康指数
 + 最传统的方法
@@ -290,6 +334,51 @@ private:
 };
 ```
 
+### Item36: Never redefine an inherited non-virtual function
++ Non-virtual function都是静态绑定的！一旦子类重新定义Non-virtual函数，会出现同样的一个对象因为赋给不同的类型（比如把子类的指针赋给父类），从而导致不同的函数调用，形同精神分裂！
+
+### Item37: Never redefine a function's inherited default parameter value
++ `virtual`函数系动态绑定(dynamically bound),而缺省参数值却是动态绑定(statically bound)
++ 正确的代码格式(NVI)
+```cpp
+class Shape {
+public :
+	enum ShapeColor { Red, Green, Blue };
+	void draw(ShapeColor color = Red) const {
+		doDraw(color);
+	}
+private :
+	virtual void doDraw(ShapeColor color) const = 0;
+};
+class Rectangle : public Shape {
+public :
+private :
+	virtual void doDraw(ShapeColor color) const;
+}
+```
++ 由于Item36已经说过，non-virtual函数绝对不能被derived classes覆写，这个设计就可以很清楚地使得draw函数的color缺省值总是Red.
+
+### Item38: Model "has-a" or "is-implemented-in-terms-of" through composition
++ 实现一个“空间比速度更重要"的Set类
++ 比较拙劣的想法
+```cpp
+template<typename T>
+class Set: public std::list<T> { ... };
+```
++ 上面的做法之所比较拙劣，是因为set "is-not-a" list,因为list可以有重复元素，但是set不行，而public继承的含义就是"is-a"!
++ 正确的做法用“复合”
+```cpp
+template<class T>
+class Set {
+public:
+	bool member(const T& item) const;
+	void insert(const T& item);
+	void remove(const T& item);
+	std::size_t size() const;
+private:
+	std::list<T> rep;
+}
+```
 
 ### Item39: Use private inheritance judiciously ###
 + 由`private base class`继承而来的所有成员，在derived class中都会变成`private`属性,所以`private`继承意味着implemented-in-terms-of而不是is-a关系
@@ -315,3 +404,9 @@ private:
 	WidgetTimer timer;
 };
 ```
+
+### Item40: Use multiple inheritance judiciously
++  多重继承会带来“歧义性”（如果多个类中存在相同名字的函数或变量）
++ 有时，还会有`virtual base class`的需求,而`virtual base class`继承会增加大小、速度、初始化（及赋值）复杂度等等成本。如果`virtual base classes`不带任何数据，将是最具实用价值的情况（因为`virtual base class`的初始化责任是由继承体系中的最底层负责的）。
++ 一般而言“单一继承方案几乎一定是更受欢迎的”
++ 当然，多重继承也有正当用途，其中一个情节就是"public 继承某个Interface class"和"private继承某个协助实现的class"
