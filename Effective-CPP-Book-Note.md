@@ -336,7 +336,7 @@ private:
 ```
 
 ### Item36: Never redefine an inherited non-virtual function
-+ Non-virtual function都是静态绑定的！一旦子类重新定义Non-virtual函数，会出现同样的一个对象因为赋给不同的类型（比如把子类的指针赋给父类），从而导致不同的函数调用，形同精神分裂！
++ `Non-virtual function`都是静态绑定的！一旦子类重新定义`Non-virtual`函数，会出现同样的一个对象因为赋给不同的类型（比如把子类的指针赋给父类），从而导致不同的函数调用，形同精神分裂！
 
 ### Item37: Never redefine a function's inherited default parameter value
 + `virtual`函数系动态绑定(dynamically bound),而缺省参数值却是动态绑定(statically bound)
