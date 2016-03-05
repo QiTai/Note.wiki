@@ -19,7 +19,7 @@ class HomeForSale: private Uncopyable {
 };
 ```
 
-
+# Resource Management
 
 ### Item 13: Use objects to manage resources. ###
  + 把资源放进对象内，依赖C++的“析构函数自动调用机制”确保资源被释放。
@@ -50,54 +50,6 @@ std::auto_ptr<std::string> aps(new std::string[10]);	//wrong usage;
 std::shared_ptr<int> spi(new int[1024]);				//wrong usage;
 ```
 + 在c++11中，并没有特别针对“C++动态分配数组”而设计的智能指针，因为`vector`和`string`几乎总是可以取代动态分配.如果一定想用，参考`boost::scoped_array`和`boost::shared_array`.
-
-
-### Item 17: Store newd objects in smart pointers in standalone statements. ###
-```cpp
-int priority();
-void processWidget(std::tr1::shared_ptr<Widget> pw, int priority);
-
-//以下调用方式仍然可能会导致内存泄露
-processWidget(std::tr1::shared_ptr<Widget>(new Widget), priority());
-//不同与Java和C#,总是以特定次序完成函数参数的计算，c++编译器以怎样的方式完成函数参数的计算弹性是很大的。
-
-//避免这类问题，以独立语句将newd对象置于智能指针中
-std::tr1::shared_ptr<Widget> pw(new Widget);
-processWidget(pw, priority());
-
-// runnable src demo
-#include <memory>
-#include <string>
-#include <iostream>
-
-using std::endl;
-using std::cout;
-using std::string;
-
-class Widget {
-    public:
-        Widget(string name) : _name(name) {    }
-        string getName() const { return _name; }
-    private:
-        string _name;
-};
-
-int priority() {
-    return 2;
-}
-
-void processWidget(std::shared_ptr<Widget> pw, int priority) {
-    cout << pw->getName() << endl;
-}
-
-int main() {
-    std::shared_ptr<Widget> pw (new Widget("hello, shared_ptr!") );
-    processWidget(pw, priority());
-}
-
-```
- + run it with -std=c++0x and get screen output "hello, shared_ptr!"
-
 
 ### Item 14: Think carefully about copying behavior in resource-managing classes ###
 + 对于非heap-based资源，就要建立自己的资源管理类
@@ -217,7 +169,56 @@ changeFontSize(f, newFontSize);
 + C++标准库含有的`string`和`vector`等`template`,可将数组的需求降至几乎为0
 + `new`中用`[]`,则`delete`中也要用`[]`
 
-## Inheritance and Object-Oriented Design
+
+### Item 17: Store newd objects in smart pointers in standalone statements. ###
+```cpp
+int priority();
+void processWidget(std::tr1::shared_ptr<Widget> pw, int priority);
+
+//以下调用方式仍然可能会导致内存泄露
+processWidget(std::tr1::shared_ptr<Widget>(new Widget), priority());
+//不同与Java和C#,总是以特定次序完成函数参数的计算，c++编译器以怎样的方式完成函数参数的计算弹性是很大的。
+
+//避免这类问题，以独立语句将newd对象置于智能指针中
+std::tr1::shared_ptr<Widget> pw(new Widget);
+processWidget(pw, priority());
+
+// runnable src demo
+#include <memory>
+#include <string>
+#include <iostream>
+
+using std::endl;
+using std::cout;
+using std::string;
+
+class Widget {
+    public:
+        Widget(string name) : _name(name) {    }
+        string getName() const { return _name; }
+    private:
+        string _name;
+};
+
+int priority() {
+    return 2;
+}
+
+void processWidget(std::shared_ptr<Widget> pw, int priority) {
+    cout << pw->getName() << endl;
+}
+
+int main() {
+    std::shared_ptr<Widget> pw (new Widget("hello, shared_ptr!") );
+    processWidget(pw, priority());
+}
+
+```
+ + run it with -std=c++0x and get screen output "hello, shared_ptr!"
+ 
+ 
+
+# Inheritance and Object-Oriented Design
 
 ### Item32: Make sure public inheritance models "is-a"
 + 好的接口可以防止无效的代码通过编译，因此你应该宁可采取"在编译期拒绝企鹅飞行"的设计，而不是"只在运行期才能侦测它们"的设计
@@ -409,4 +410,4 @@ private:
 +  多重继承会带来“歧义性”（如果多个类中存在相同名字的函数或变量）
 + 有时，还会有`virtual base class`的需求,而`virtual base class`继承会增加大小、速度、初始化（及赋值）复杂度等等成本。如果`virtual base classes`不带任何数据，将是最具实用价值的情况（因为`virtual base class`的初始化责任是由继承体系中的最底层负责的）。
 + 一般而言“单一继承方案几乎一定是更受欢迎的”
-+ 当然，多重继承也有正当用途，其中一个情节就是"public 继承某个Interface class"和"private继承某个协助实现的class"
++ 当然，多重继承也有正当用途，其中一个情节就是"`public` 继承某个`Interface class`"和"`private`继承某个协助实现的`class`"
