@@ -215,8 +215,25 @@ int main() {
 
 ```
  + run it with -std=c++0x and get screen output "hello, shared_ptr!"
+
+# Design and Declarations
+
+### Item18: Make interfaces easy to use correctly and hard to use incorrectly
++ 明智而审慎地导入新类型对预防"接口被误用"有神奇疗效
++ 以`const`修饰`operator*`的返回类型可以阻止客户因“用户自定义类型"而犯错，如将`if (a * b == c)`写成` if (a * b = c)`时，编译会主动报错提示
++ 除非有好理由，否则应该尽量令你的types的行为同内置types行为一致
++ 任何接口如果要求客户必须记得做某些事情，就是有着"不正确使用"的倾向。（用智能指针把客户从“释放资源”这项任务中解脱）
  
- 
+### Item19: Treat class design as type design
++ Lots of things have to be considered before a good class designed !
+
+### Item20: Prefer pass-by-reference-to-const to pass-by-value
++ 避免不必要的构造、析构
++ 以by reference方式传递参数也可以避免slicing(对象切割)问题
++ 以上规则不适用于内置类型，以及STL的迭代器和函数对象。对它们而言，用pass-by-value比较适当。
+
+
+
 
 # Inheritance and Object-Oriented Design
 
@@ -411,3 +428,5 @@ private:
 + 有时，还会有`virtual base class`的需求,而`virtual base class`继承会增加大小、速度、初始化（及赋值）复杂度等等成本。如果`virtual base classes`不带任何数据，将是最具实用价值的情况（因为`virtual base class`的初始化责任是由继承体系中的最底层负责的）。
 + 一般而言“单一继承方案几乎一定是更受欢迎的”
 + 当然，多重继承也有正当用途，其中一个情节就是"`public` 继承某个`Interface class`"和"`private`继承某个协助实现的`class`"
+
+
