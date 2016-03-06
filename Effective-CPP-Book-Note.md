@@ -360,6 +360,18 @@ namespace WidgetStuff {
 	+ 不抛掷保证
 + 强烈保证往往能够以copy-and-swap实现出来
 
+### Item30: Understand the ins and outs of inlining
++ 没有免费的午餐，`inline`函数背后的整体观念是，将”此函数的调用“都以函数本体代替，很显然这会导致目标码膨胀
++ `inline`是个申请，编译器可以忽略。
+	+ 所有对`virtual`函数的调用会使`inlining`落空。因为`virtual`意味着"等待，直到运行期才能确定调用哪个函数，`inline`意味"执行前，先将调用动作替换为被调用函数的本体”
+	+ 如果程序要取某个`inline`函数的地址，编译器通常必须为此函数生成一个outlined函数
+	+ 编译器拒绝为太复杂（带有循环和递归）的函数`inlining`
++ 将大多数`inlining`限制在小型、被频繁调用的函数身上。
++ 实际上，构造函数和析构函数往往是`inlining`的糟糕候选人，虽然有时你很方便的就这么做了（比如空的构造函数）。
+
+### Item31: Minimize compilation dependencies between files
+
+
 # Inheritance and Object-Oriented Design
 
 ### Item32: Make sure public inheritance models "is-a"
