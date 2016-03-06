@@ -232,7 +232,122 @@ int main() {
 + 以by reference方式传递参数也可以避免slicing(对象切割)问题
 + 以上规则不适用于内置类型，以及STL的迭代器和函数对象。对它们而言，用pass-by-value比较适当。
 
+### Item21: Don't try to return a reference when you must return an object
++ 像Rational的operator*而言，就是一种“必须返回新对象"的函数
+```cpp
+inline const Rational operator* (const Rational& lhs, const Rational& rhs) {
+	return Rational(lhs.n * rhs.n, lhs.d * rhs.d);
+}
+```
++ 决不能返回pointer或reference指向一个local stack对象(error)，或返回reference指向一个heap-allocated对象(who would delete the resource),或返回一个pointer或reference指向一个local static对象而有可能需要多个这样的对象(This item gave us an example that would work wrong)。
++ error demo code for local static
+```cpp
+const Rational& operator*(const Rational& lhs, const Rational& rhs) {
+	static Rational result;
+	result = ...;
+	return result;
+}
+bool operator==(const Rational& lhs, const Rational& rhs);
+Rational a, b, c, d;
+if ((a * b) == (c * d)) {
+	// do something 
+} else {
+	// do else
+}
+// in this if code, ((a * b) == (c * d)) would always be true, because the return of local static reference!
+```
 
+### Item22: Declare data members private
++ 切记将成员变量声明为`private`。这可以赋予客户访问数据的一致性、可细微划分访问控制、允诺约束条件获得保证，并提供`class`作者以充分的实现弹性
++ `protected`并不比`public`更具有封装性；从封装的角度看，只有两种访问权限：`private`提供封装，其他不提供封装
+
+### Item23: Prefer non-member non-friend functions to member functions
++ 愈多东西被封装，我们改变那些东西的能力就愈大，推崇封装的原因是：它使我们可以改变事物而只影响有限客户
++ 在`member function`和`non-member non-friend function`中，后者导致更大封装性，因为它不会增加“能够访问`class`内之`private`成分的函数数量。
++ 将类以及类相关的`non-member non-friend function`放入同一个`namespace`中
+```cpp
+namespace WebBrowserStuff {
+	class WebBrowser { ... };
+	void clearBrowser(WebBrowser& wb);
+	...
+}
+```
+
+### Item24: Declare non-member functions when type conversions should apply to all parameters
++ 令classes支持隐式类型转换通常是个糟糕的注意。最常见的例外就是在建立数值类型时
++ 只有当参数被列于参数列内，这个参数才是隐式类型转换的合格参与者。地位相当于"被调用之成员函数所隶属的那个对象"-即this对象-的那个隐喻参数，绝不是隐式转换的合格参与者。
++ member函数的反面是non-member函数，而不是friend函数。无论何时如果你可以避免使用friend函数就应该避免，因为就像真实世界一样，朋友带来的麻烦往往多过价值。
+
+### Item25: Consider support for a non-throwing swap.
++ 缺省情况下swap动作可由标准程序库提供的swap算法完成
+```cpp
+namespace std {
+	template<typename T>
+	void swap(T& a, T& b) {
+		T temp(a);
+		a = b;
+		b = temp;
+	}
+}
+```
++ 为了提供swap效率，用"pimpl(pointer to implementation)手法"
++ 以下代码已经很好地完成我们想要的高效swap功能
+```cpp
+class WidgetImpl {
+public:
+	...
+private:
+	int a, b, c;
+	std::vector<double> v;
+	...
+};
+class Widget {
+public:
+	Widget(const Widget& rhs);
+	Widget operator=(const Widget& rhs) {
+		...
+		pImpl = rhs.pImpl
+		...
+	}
+	void swap(Widget& other) {
+		using std::swap;
+		swap(pImpl, other.pImpl);
+	}
+private:
+	WidgetImpl* pImpl;
+};	
+namespace std {
+	template<>
+	void swap<Widget>(Widget& a, Widget& b) {
+		a.swap(b);
+	}
+}
+```
++ 但是如果Widget和WidgetImpl都是`class template`而非`class`时，我们该如何完成
+```cpp
+//错误，因为C++只允许对class template进行偏特化，在function templates身上偏特化是不行的
+namespace std {
+	template<typename T>
+	void swap< Widget<T> >(Widget<T>& a, Widget<T>& b) {
+		a.swap(b);
+	}
+}
+```
++ 正确做法：当你想偏特化一个`function template`时,惯常做法是为它添加一个重载版本,但是注意std是个特殊的命名空间，客户可以全特化`std`的`template`,但不可以添加新的`templates`到`std`里头。代码如下：
+```cpp
+namespace WidgetStuff {
+    template<typename T>
+    class WidgetImpl { ... };
+    
+	template<typename T>
+	class Widget { ... };  //同前，含有swap成员函数
+
+	template<typename T>
+	void swap(Widget<T>& a, Widget<T>& b) {
+		a.swap(b);
+	}
+```
++ C++的名称查找法则确保将找到global作用域或T所在之命名空间内的任何T专属的swap.如果T是Widget并位于命名空间WidgetStuff内，编译器会使用“实参取决之查找规则"(argument-dependent lookup)找到WidgetStuff的swap.如果没有T专属的swap存在，编译器就使用std内的swap(因为using std::swap让其在函数曝光),然而即便如此，编译器还是比较喜欢std::swap的T专属特化版，而非一般的那个template.
 
 
 # Inheritance and Object-Oriented Design
