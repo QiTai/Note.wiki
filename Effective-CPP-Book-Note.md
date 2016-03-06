@@ -349,6 +349,16 @@ namespace WidgetStuff {
 ```
 + C++的名称查找法则确保将找到global作用域或T所在之命名空间内的任何T专属的swap.如果T是Widget并位于命名空间WidgetStuff内，编译器会使用“实参取决之查找规则"(argument-dependent lookup)找到WidgetStuff的swap.如果没有T专属的swap存在，编译器就使用std内的swap(因为using std::swap让其在函数曝光),然而即便如此，编译器还是比较喜欢std::swap的T专属特化版，而非一般的那个template.
 
+# Implementation
+### Item29: Strive for exception-safe code
++ 当异常抛出时，带有异常安全性的函数会：
+	+ 不泄露任何资源（用"资源管理类"解决）
+	+ 不允许破坏数据
++ 异常安全函数（Exception-safe function)提供以下三个保证之一：
+	+ 基本承诺
+	+ 强烈保证
+	+ 不抛掷保证
++ 强烈保证往往能够以copy-and-swap实现出来
 
 # Inheritance and Object-Oriented Design
 
