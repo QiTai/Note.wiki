@@ -370,6 +370,79 @@ namespace WidgetStuff {
 + 实际上，构造函数和析构函数往往是`inlining`的糟糕候选人，虽然有时你很方便的就这么做了（比如空的构造函数）。
 
 ### Item31: Minimize compilation dependencies between files
++ 将接口与实现分离
++ Handle class
+```cpp
+#include <string>
+#include <memory>
+
+class PersonImpl;
+class Date;
+class Address;
+
+class Person {
+public:
+	Person(const std::string& name, const Date& birthday, const Address& addr);
+	std::string name() const;
+	std::string birthDate() const;
+	std::string address() const;
+private:
+	std::shared_ptr<PersonImpl> pImpl;
+};
+```
++ Implementation Code
+```cpp
+#include "Person.h"
+#include "PersonImpl.h"
+
+Person::Person(const std::string& name, const Date& birthday, const Address& addr)
+	: pImpl(new PersonImpl(name, birthday, addr) { }
+
+std::string Person::name() const {
+	return pImpl->name();
+}
+```
++ 在以上实现代码中，Person的客户就完全和Date,Address,Person的实现细节分离了。那些classes的任何实现修改都不需要Person客户重新编译了。
+ + 如果使用object reference或object pointer可以完成任务，就不要使用object
+ + 如果能够，尽量以class声明式替换class定义式
+ + 为声明式和定义式提供不同的头文件
++ Interface class
+```cpp
+class Person {
+public:
+	static std::shared_ptr<Person> create(const std::string name,
+		const std::string birthday,
+		const std::string address);
+	virtual ~Person();
+	virtual std::string name() const = 0;
+	virtual std::string birthDate() const = 0;
+	virtual std::string address() const = 0;
+};
+```
++ 具象的derived class来实现继承而来的virtual函数
+```cpp
+class RealPerson : public Person {
+public:
+	RealPerson(const std::string& name, const Date& birthday, const Address& addr)
+		: theName(name), theBirthDate(birthday), theAddress(addr) { }
+	virtual ~RealPerson() { }
+	std::string name() const;
+	std::string birthday() const;
+	std::string address() const;
+private:
+	std::string theName;
+	Date theBirthDate;
+	Address theAddress;
+};
+```
++ 则Person的createPerson实现细节就如下
+```cpp
+std::shared_ptr<Person> Person::createPerson(const std::string& name,
+	const Date& birthday, 
+	const Address& addr) {
+	return std::shared_ptr<Person>(new RealPerson(name, birthday, addr);
+}
+```
 
 
 # Inheritance and Object-Oriented Design
