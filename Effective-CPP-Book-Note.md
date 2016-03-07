@@ -350,6 +350,141 @@ namespace WidgetStuff {
 + C++的名称查找法则确保将找到global作用域或T所在之命名空间内的任何T专属的swap.如果T是Widget并位于命名空间WidgetStuff内，编译器会使用“实参取决之查找规则"(argument-dependent lookup)找到WidgetStuff的swap.如果没有T专属的swap存在，编译器就使用std内的swap(因为using std::swap让其在函数曝光),然而即便如此，编译器还是比较喜欢std::swap的T专属特化版，而非一般的那个template.
 
 # Implementation
+
+### Item 26: Postpone variable definitions as long as possible
++ 延后变量的定义，知道非得使用该变量的前一刻为止，甚至应该尝试延后这份定义直到能够给他初值实参为止。这样就能够避免无意义的default构造行为。Item4解释了"通过default构造函数构造出一个对象然后对它赋值"比"直接在构造时指定初值"效率差。
++ 比较一下A和B两种方法
+```cpp
+// A
+Widget w;
+for (size_t i = 0; i < n; ++i) {
+	w = ...;
+}
+
+// B
+for (size_t i = 0; i < n; ++i) {
+	Widget w(...);
+}
+```
++ 除非（1）直到赋值成本比“构造+析构”成本低（2）正在处理代码中效率高度敏感的部分，否则应该使用B.
+
+### Item27: Minimizing casting
++ `const_cast dynamic_cast reinterpret_cast static_cast`
++ 转型代码用错案例一
+```cpp
+class Window {
+public:
+	virtual void onResize() { ... }
+};
+class SpecialWindow : public Window {
+public:
+	virtual void onResize() {
+		static_cast<Window>(*this).onResize(); //将*this转型为Window，然后调用其onResize，这样不可行
+	}
+};
+```
++ 上面代码是在"当前对象base class成分"的**副本**上调用onResize
++ 修改如下：
+```cpp
+class SpecialWindow : public Window {
+public:
+	virtual void onResize() {
+		Window::onResize(); //调用Window::onResize作用于*this身上
+	} 
+```
++ 尽量少用`dynamic_cast`,因为执行速度是相当慢的。正确的替代办法
+	+ 使用类型安全容器
+	+ 将`virtual`函数往继承体系上方移动
++ 代码展示
+```cpp
+class Window { ... };
+class SpecialWindow : public Window {
+public:
+	void blink();
+};
+typedef std::vector<std::shared_ptr<Window> > VPW;
+VPW winPtrs;
+for (VPW::iterator iter = winPtrs.begin(); iter != winPtrs.end(); ++iter) {
+	if (SpecialWindow* psw = dynamic_cast<SpecialWindow*>(iter->get())
+		psw->blink();
+}
+// The first way to improve
+typedef std::vector<std::shared_ptr<SpecialWindow> > VPSW;
+VPSW winPtrs;
+for (VPSW::iterator it = winPtrs.begin(); it != winPtrs.end(); ++it)
+	(*it)->blink();
+// The second way to improve
+class Window {
+public:
+	virtual void blink() { }
+};
+class SpecialWindow {
+public:
+	virtual void blink() { }
+}
+typedef std::vector<std::shared_ptr<Window> > VPW;
+VPW winPtrs;
+for (VPW::iterator iter = winPtrs.begin(); iter != winPtrs.end(); ++iter) 
+	(*iter)->blink();
+```
++ 绝对要避免"连串(cascading)`dynamic_casts`",如下,这种代码应该**总是用"基于`virtual`函数调用的东西取代"**
+```cpp
+class Window { ... };
+class SpecialWindow1 : public Window { ... };   // derived class
+typedef std::vector<std::shared_ptr<Window> > VPW;
+VPW winPtrs;
+for (VPW::iterator iter = winPtrs.begin(); iter != winPtrs.end(); ++iter) {
+	if (SpecialWindow1 *psw1 = 
+			dynamic_cast<SpcialWindow1*>(iter->get())) { ... }
+	else if (SpecialWindow2 *psw2 =
+			dynamic_cast<SpcialWindow2*>(iter->get())) { ... }
+	...
+```
++ 总结：优良的C++代码很少用转型，尤其是要在注重效率的代码中避免`dynamic_cast`，如果要用转型，也尽量用C++-style的新式转型，而不要使用旧转型。
+
+### Item28: Avoid returning "handles" to object internals
++ 反例1
+```cpp
+class Point {
+public:
+	Point(int x, int y);
+	void setX(int newVal);
+	void setY(int newVal);
+};
+struct RectData {
+	Point ulhc;
+	Point lrhc;
+};
+class Rectangle {
+public:
+	Point& upperLeft() const { return pData->ulhc; }
+	Point& lowerRight() const { return pData->lrhc; } 
+private:
+	std::shared_ptr<RectData> pData;
+};
+```
++ 显然上面的`upperLeft()`和`lowerRight()`函数返回`handle`是有问题的，因为在外面拿到`Point&`之后是可以修改内部数据的，这也是bitwise constness的一个附带结果。
++ 解决办法如下
+```cpp
+class Rectangle {
+public:
+	const Point& upperLeft() const { return pData->ulhc; }
+	const Point& lowerRight() const { return pData->lrhc; }
+};
+```
++ 但是还有更严重的问题，返回“handles"可能会导致dangling handles
++ 反例2
+```cpp
+class GUIObject { ... };
+const Rectangle boundingBox(const GUIObject& obj);
+
+GUIObject* pgo;
+const Point* pUpperLeft = &(boundingBox(*pgo).upperLeft());
+//上述代码产生之后，pUpperLeft会变成空悬的指针。
+```
++ 避免返回handles（包括references、指针、迭代器）指向对象内部。遵守这个条款可以增加封装性，帮助`const`成员函数表现的像个`const`,并将发生"dangling handles"的几率降至最低。
+
+
 ### Item29: Strive for exception-safe code
 + 当异常抛出时，带有异常安全性的函数会：
 	+ 不泄露任何资源（用"资源管理类"解决）
@@ -363,7 +498,7 @@ namespace WidgetStuff {
 ### Item30: Understand the ins and outs of inlining
 + 没有免费的午餐，`inline`函数背后的整体观念是，将”此函数的调用“都以函数本体代替，很显然这会导致目标码膨胀
 + `inline`是个申请，编译器可以忽略。
-	+ 所有对`virtual`函数的调用会使`inlining`落空。因为`virtual`意味着"等待，直到运行期才能确定调用哪个函数，`inline`意味"执行前，先将调用动作替换为被调用函数的本体”
+的调用会使`inlining`落空。因为`virtual`意味着"等待，直到运行期才能确定调用哪个函数，`inline`意味"执行前，先将调用动作替换为被调用函数的本体”
 	+ 如果程序要取某个`inline`函数的地址，编译器通常必须为此函数生成一个outlined函数
 	+ 编译器拒绝为太复杂（带有循环和递归）的函数`inlining`
 + 将大多数`inlining`限制在小型、被频繁调用的函数身上。
