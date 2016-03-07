@@ -1,8 +1,16 @@
 #Note
 
+# Constructors, Destructors, and Assignment Operators
 
+### Item5: Know what functions C++ silently writes and calls
++ 编译器可以为`class`创建default构造函数、copy构造函数、copy assignment操作符以及析构函数
++ 但是在出现例外情况时，编译器会拒绝为编译器生成`operator =`(copy assignment操作符）
+	+ 当一个类中”内含reference成员"
+	+ 当一个类中"内含`const`成员"
+	+ 如果某个`base class`将`copy assignment`声明为`private`,编译器会拒绝为derived class生成一个copy assignment操作符
+	
 ### Item 6: Explicitly disallow the use of compiler-generated functions you don't want. ###
-  +  将相应的成员函数声明为`private`,并且不予实现
+  +  将相应的成员函数声明为`private`,并且不予实现;因而被用在c++ `iostream`程序库中阻止copying行为
   +   使用像Uncopyable这样的基类，如下
 ```C++
 class Uncopyable {
@@ -15,9 +23,25 @@ private:
 };
 
 class HomeForSale: private Uncopyable {
-
 };
 ```
++ Uncopyable的实现和运用颇为微妙，不一定得以`public`继承它；析构函数不一定得是`virtual`
+
+### Item7: Declare destructors virtual in polymorphic base classes
++ polymorphic base class应该声明一个`virtual`析构函数。如果class带有任何`virtual`函数，它就应该拥有一个`virtual`析构函数。
++ 当class不企图被当做base class,令其析构函数为virtual是一个馊主意，因为virtual函数为增大对象的体积（vptr和vtbl）
++ 绝对不要继承string, vector, list, set, unordered_map，因为这些类都不作为base class,它们在设计的时候就没有virtual析构函数
++ 构建abstract class的很好的方法，提供pure virtual析构函数，**但记住一定要给出析构函数的定义（哪怕是空的）**,因为编译器会在AWOV的derived classes的析构函数中创建一个对~AWOV的调用动作，如果未提供，连接器会发出抱怨
+```cpp
+class AWOV {
+public:
+	virtual ~AWOV() = 0;
+};
+AWOV::~AWOV() { }
+```
+
+### Item8: Prevent exceptions from leaving destructors
+
 
 # Resource Management
 
