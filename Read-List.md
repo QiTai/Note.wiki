@@ -2,7 +2,7 @@
 
 #### C++ ####
 + Effective STL
-+ Exception C++
++ Exceptional C++
 + C++11 / C++14 new features
 + A Tour of C++
 + [CppCoreGuidelines](https://github.com/QiTai/CppCoreGuidelines)
