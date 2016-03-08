@@ -1,5 +1,132 @@
 #Note
 
+# Accustoming Yourself to C++
+
+### Item1: View C++ as a federation of languages
++ C
++ Object-Oriented C++
++ Template C++
++ STL
+
+### Item2: Prefer const, enums, and inlines to #define
++ 用编译器替换预处理器
++ class专属常量
+```cpp
+class GamePlayer {
+private:
+	static const int NumTurns = 5;
+	int scores[NumTurns];
+};
+```
++ 向上面的"in-class初值设定"只有在新编译器，而且类型为整数类(如ints, chars, bools)才可以。否则要以下方式
++ 还有一种情况，如果你要取某个class专属常量的地址，这个时候，你也需要提供定义式。
+```cpp
+// header file
+class CostEstimate {
+private:
+	static const double FudgeFactor;
+};
+// implementation file
+const double CostEstimate::FudgeFactor = 1.35;
+```
++ 还有一种方式
+```cpp
+class GamePlayer {
+private:
+	enum { NumTurns = 5; }
+	int scores[NumTurns];
+};
+```
++ 从某种意义上将，enum行为更像#define而不像const,比如取一个const的地址是合法的，但是取一个enum的地址就不合法
++ 用inline函数替代宏
++ 除#define外，#include和#ifdef/#ifndef还是必需品
+
+### Item3: Use const whenever possible
+```cpp
+const char* p = greeting;	// non-const pointer, const data
+char* const p = greeting;	// const pointer, non-const data
+
+const写在类型之前，或者写在类型之后、星号之前均可,以下写法均可
+void f1(const Widget* pw);
+void f2(Widget const* pw);
+
+std::vector<int> vec;
+const std::vector<int>::iterator iter = vec.begin();  //iter作用类似T* const
+*iter = 10; // OK
+++iter;     // error
+std::vector<int>::const_iterator cIter = vec.begin(); //iter作用类型const T*
+*iter = 10; // error
+++iter;     // OK
+
+令函数返回一个常量值，往往可以降低客户错误造成的意外，而又不至于放弃安全性和高效性。
+class Rational { ... };
+const Rational operator* (const Rational& lhs, const Rational& rhs);
+```
++ const成员函数
+	+ 将const实施于成员函数的目的，是为了确认该成员函数可作用于const对象
+	+ 两个成员函数如果只是常良性不同，可以被重载
+	+ const成员函数不可以更改对象内任何non-static成员变量
+	+ 编译器强制实施bitwise constness，但编写程序时应该使用"概念上的常量性"logical constness
+	+ mutable变量可以在const成员函数内可被修改
++ 运用const成员函数实现出其non-const孪生兄弟
+```cpp
+class TextBlock {
+public:
+	const char& operator[](std::size_t position) const {
+		...
+		return text[position];
+	}
+	char& operator[](std::size_t position) {
+		return const_cast<char&>(static_cast<const TextBlock&>(*this)[position]);
+	}
+};
+```
+
+### Item4: Make sure that objects are initialized before they're used.
++ 为内置型对象进行手工初始化，因为c++不保证初始化它们
++ 构造函数最好使用成员初值列表，而不要在构造函数本体内使用赋值操作。初值列出的成员变量，其排列顺序应该和它们在class中的声明次序相同。
+	+ 如果成员变量是const或references,它们就一定需要初值，不能被赋值。
+	+ c++有着十分固定的“成员初始化次序”，先base class再derived class，而class的成员变量总是以其声明次序被初始化
++ 函数内的static对象成为local static对象，其他static对象成为non-local static对象。
++ 为避免“跨编译单元之初始化次序”问题，请以local static对象替换non-local static对象。因为c++对于“定义于不同编译单元内的non-local static对象”的初始化顺序并无明确定义。这里是通过“c++保证，函数内的local static对象会在该函数被调用期间，首次遇上该对象之定义式时被初始化”
++ Demo Code
+```cpp
+// original code which could fail
+// File A
+class FileSystem {
+public:
+	std::size_t numDisk() const;
+};
+extern FileSystem tfs;
+// File B
+class Directory {
+public:
+	Directory(...);
+};
+Directory::Directory(...) {
+	std::size_t disks = tfs.numDisks();
+}
+
+// right code
+// File A
+class FileSystem { ... };
+FileSystem& tfs() {
+	static FileSystem fs;
+	return fs;
+}
+// File B
+class Directory { .... };
+Directory::Directory(...) {
+	std::size_t disks = tfs().numDisks();
+}
+Directory& tempDir() {
+	static Directory td;
+	return td;
+}
+```
++ non-local static对象被local static对象替换了，这在**Singleton**模式也用到了。
+
+
 # Constructors, Destructors, and Assignment Operators
 
 ### Item5: Know what functions C++ silently writes and calls
