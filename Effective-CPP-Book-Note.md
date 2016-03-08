@@ -41,7 +41,195 @@ AWOV::~AWOV() { }
 ```
 
 ### Item8: Prevent exceptions from leaving destructors
++ 考虑下面这种情况
+```cpp
+class DBConnection {
+public:
+	static DBConnection create();
+	void close();
+};
+//为了确保客户不忘记在DBConnection对象上调用close(),一个合理的想法是创建一个管理DBConnection资源的class,并在析构函数中调用close
+class DBConn {
+public:
+	~DBConn() {
+		db.close();
+	}
+private:
+	DBConnection db;
+};
+```
++ 现在要讨论的问题是，如果close调用会导致异常该怎么办？
++ 两个办法：
+```cpp
+// 1st way: 结束程序
+DBConn::~DBConn() {
+	try { db.close(); }
+	catch (...) {
+		//log, 记下close的调用失败
+		std::abort();
+	}
+}
+// 2nd way: 吞下因调用close而发生的异常
+DBConn::~DBConn() {
+	try { db.close(); }
+	catch (...) {
+		//log 
+	}
+}
+```
++ 以上办法都没什么吸引力，因为都无法对"导致close抛出异常"的情况作出反应
++ 一个比较好的设计：DBConn提供一个close函数，因而赋予客户一个机会得以处理“因该操作而发生的异常”，同时DBConn也追踪其所管理之DBConnection是否已经关闭，并在答案为否的情况下由析构函数关闭之。
+```cpp
+class DBConn {
+public:
+	void close() {
+		db.close();
+		closed = true;
+	}
+	~DBConn() {
+		if (!closed) {
+			try {
+				db.close();
+			} catch (...) {
+				// log
+				// do something
+			}
+		}
+	}
+private:
+	DBConnection db;
+	bool closed;
+};
+```
++ 总结： 析构函数突出异常总是危险的，总会带来“过早结束程序”或“发生不明确行为”的风险。
++ 如果一个析构函数调用的函数可能抛出异常，析构函数应该捕捉任何异常，然后吞下它们（不传播）或结束程序
++ 如果客户需要对某个操作函数运行期间抛出的异常做出反应，那么class应该提供一个**普通函数**（而非在析构函数中）执行该操作。
 
+### Item9: Never call virtual functions during construction or destruction
++ 在构造和析构期间不要调用`virtual`函数，因为这类调用从不下降至derived class（比起当前执行构造函数和析构函数的那层）
++ 因为在derived class对象的base class构造期间，对象的类型是base class而不是derived class.
++ 错误代码
+```cpp
+class Transaction {
+public:
+	Transaction() { init(); }
+	virtual void logTransaction() const = 0;
+private:
+	void init() {
+		....
+		logTransaction();
+	}
+};
+```
++ 正确做法：在class Transaction内将logTransaction函数改为non-virtual，然后要求derived class构造函数传递必要信息给Transaction构造函数。
+```cpp
+class Transaction {
+public:
+	explicit Transaction(const std::string& logInfo);
+	void logTransaction(const std::string& logInfo) const;
+};
+Transaction::Transaction(const std::string& logInfo) {
+	...
+	logTransaction(logInfo);
+}
+class BuyTransaction: public Transaction {
+public:
+	BuyTransaction( ... )
+		: Transaction(createLogString( ... ))
+	{ }
+private:
+	static std::string createLogString(...);
+
+```
++ 由于你无法使用virtual函数从base classes向下调用，在构造期间，你可以用“令derived class将必要的构造信息向上传递至base class构造函数”替代。
+
+### Item10: Have assignment operators return a reference to *this
++ 为了实现“连续复制”，赋值操作符必须返回一个reference指向操作符的左侧实参。
++ 这只是一个协议，然而这份协议被所有内置类型和标准程序库提供的类型如string, vector, complex, std::shared_ptr共同遵守。
++ 这个协议不仅仅适用标准赋值形式，也适用于所有赋值相关运算。
++ Demo Code
+```cpp
+class Widget {
+public:
+	Widget& operator=(const Widget& rhs) {
+		...
+		return *this;
+	}
+	Widget& operator+=(const Widget& rhs) {
+		...
+		return *this;
+	}
+	Widget& operator=(int rhs) {
+		...
+		return *this;
+	}
+};
+```
+
+### Item11: Handle assignments to self in operator=
++ 如果是运用智能指针(Item13,Item14)来管理资源，而且确定所谓“资源管理对象”在copy时有正确的举措。这种情况下你的赋值操作符或许是“自我赋值安全的”，不需要额外操心。如果要自行管理资源，可能会调入陷阱
++ 方法一：证同测试,具备“自我赋值安全性”，但是不具备“异常安全性”
+```cpp
+Widget& Widget::operator=(const Widget& rhs) {
+	if (this == &rhs) 
+		return *this;
+	delete pb;
+	pb = new Bitmap(*rhs.pb);
+	return *this;
+}
+```
++ 方法二：精心安排的语句可以导出异常安全（以及自我赋值安全）的代码
+```cpp
+Widget& Widget::operator=(const Widget& rhs) {
+	Bitmap* pOrig = pb;
+	pb = new Bitmap(*rhs.pb);
+	delete pOrig;
+	return *this;
+}
+```
++ 方法三：copy and swap技术,常见而且较好
+```cpp
+Widget& Widget::operator=(const Widget& rhs) {
+	Widget temp(rhs);
+	swap(temp);
+	return *this;
+}
+Widget& Widget::operator=(Widget rhs) {
+	swap(rhs);
+	return *this;
+}
+```
+
+### Item12: Copy all parts of object
++ 当编写一个copying函数时，请确保(1)复制所有local成员变量(2)调用所有base class内的适当的copying函数
++ 如果你发现copy构造函数和copy assignment操作符有相近的代码，消除重复代码的做法是，建立一个新的成员函数给两者调用。这样的函数往往是private而且常被命名init。
++ Demo Code
+```cpp
+class Date { ... };
+class Customer {
+public:
+	...
+private:
+	std::string name;
+	Date lastTransaction;
+};
+class PriorityCustomer: public Customer {
+public:
+	PriorityCustomer(const PriorityCustomer& rhs);
+	PriorityCustomer& operator=(const PriorityCustomer& rhs);
+private:
+	int priority;
+};
+PriorityCustomer::PriorityCustomer(const PriorityCustomer& rhs) 
+	: Customer(rhs), priority(rhs.priority) {
+	...
+}
+PriorityCustomer& PriorityCustomer::operator=(const PriorityCustomer& rhs) {
+	Customer::operator=(rhs);
+	priority = rhs.priority;
+	return *this;
+}
+```
 
 # Resource Management
 
