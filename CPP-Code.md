@@ -131,6 +131,11 @@ for (size_t i = 0; i < 10; i++)
 std::random_shuffle (vals.begin(), vals.end());
 std::nth_element (vals.begin(), vals.begin() + 5, vals.end());
 
+//-------------------accumulate-----------------------
+int titleToNumber(string s) {
+    return accumulate(s.begin(), s.end(), 0, [](int num, char ch) { return num * 26 + ch - 'A' + 1; });
+}
+
 //-------------------file stream----------------------
 string filename;
 ifstream ifid;
