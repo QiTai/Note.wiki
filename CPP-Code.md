@@ -136,6 +136,12 @@ int titleToNumber(string s) {
     return accumulate(s.begin(), s.end(), 0, [](int num, char ch) { return num * 26 + ch - 'A' + 1; });
 }
 
+//------------------reverse vector---------------------
+// Way I : reverse original vector
+std::reverse(tmp.begin(), tmp.end());
+// Way II : generate new reversed vector
+vector<int> (tmp.rbegin(), tmp.rend());
+
 //-------------------file stream----------------------
 string filename;
 ifstream ifid;
