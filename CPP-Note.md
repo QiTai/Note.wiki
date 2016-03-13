@@ -1,4 +1,5 @@
 # Note
++ [How to choose between map and unordered_map?](http://stackoverflow.com/questions/13799593/how-to-choose-between-map-and-unordered-map)
 + derived class重新定义继承而来的private virtual函数，参考Herb Sutter [virtuality](http://www.gotw.ca/publications/mill18.htm)
 + 对父类的同名函数的访问：
 	* base class name::访问基类同名函数或属性（*而Java中可以用super,C#中可以用base*）
