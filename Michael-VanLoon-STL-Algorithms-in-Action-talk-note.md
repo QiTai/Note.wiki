@@ -198,7 +198,7 @@ header_search(const vector<string>& headers, const string& find_header, const st
 ```cpp
 vecInt_t v { 1, 2, 3, 4 };
 vecInt_t::iterator it = adjacent_find(v.begin(), v.end(), greater<int>());
-if (it != v.end())
+if (it == v.end())
 	cout << "Vector is sorted" << endl;
 else
 	cout << "Vector not sorted, value " << *(it + 1)
