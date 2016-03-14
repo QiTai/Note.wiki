@@ -85,7 +85,22 @@ int main() {
 	std::nth_element(tmp.begin(), tmp.begin() + 2, tmp.end());
 	std::sort(tmp.begin(), tmp.begin() + 3, std::less<int>());
 	for_each(tmp.begin(), tmp.end(), Printout());
+        
+        
+	cout << "======================" << endl;
+	cout << " : partition" << endl;
+	v = { 12, 89, 31, 18, 7 };
+	vector<int> smaller;
+	vector<int> larger;
+	vector<int>::iterator part_it = partition(v.begin(), v.end(),
+		[](const int i) { return i < 50; });
+	cout << *part_it << endl;
 
+	cout << "======================" << endl;
+	cout << " : partition_copy" << endl;
+	partition_copy(v.begin(), v.end(), back_inserter(smaller), back_inserter(larger), [](const int i) { return i < 50; });
+	for_each(smaller.begin(), smaller.end(), Printout()); cout << endl;
+	for_each(larger.begin(), larger.end(), Printout()); cout << endl;
 	return 0;
 }
 ```
