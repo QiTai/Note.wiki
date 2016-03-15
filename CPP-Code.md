@@ -1,5 +1,15 @@
 # Excellent C++ Code!
 
++ beautiful way to get words from a ' \n\t' seperated string.
+```c++
+string str("dog\tcat\ncat dog");
+string word;
+std::istringstream strstream(str);
+for (; strstream >> word; ) {
+	cout << word << endl;
+}
+```
+
 + memset/memcpy
 ```c++
 memset(_pIndx, 0, (nCol + 1) * sizeof(int));
