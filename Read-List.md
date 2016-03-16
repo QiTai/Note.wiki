@@ -2,6 +2,7 @@
 
 #### C++ ####
 + Effective STL
++ STL源码剖析
 + Exceptional C++
 + More Exceptional C++
 + C++11 / C++14 new features
