@@ -1,3 +1,5 @@
 ### Que
 + How to check whether an int number is going to overflow? 
- * 8. String to Integer (atoi)
+ * [Check for Integer Overflow](http://www.geeksforgeeks.org/check-for-integer-overflow/)
+ * related leetcode
+  ** 8. String to Integer (atoi)
