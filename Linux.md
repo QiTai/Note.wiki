@@ -1,4 +1,5 @@
 # Compile C++
+ + [Linux GCC常用命令](http://www.cnblogs.com/ggjucheng/archive/2011/12/14/2287738.html)
  + gcc -c main.cpp Node.cpp (其中main.cpp和Node.cpp中含有#include)
  + gcc -o main main.o Node.o
  + ./main
