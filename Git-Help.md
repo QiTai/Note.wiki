@@ -3,6 +3,8 @@
   * ssh -T git@bitbucket.org
 
 # Note
+ + Checkout history n commits before HEAD
+  * git checkout HEAD~n
  + Reverting Working Copy to Most Recent Commit
   * git reset --hard HEAD
   * where HEAD is the last commit in your current branch. Refer to [Revert&Reset](http://stackoverflow.com/questions/4114095/revert-git-repo-to-a-previous-commit)
