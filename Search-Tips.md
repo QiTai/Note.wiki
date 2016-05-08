@@ -8,5 +8,5 @@
  + link:http://google.com 搜索结果中所有网页的内容都有这个链接地址
  + site:http://google.com 搜索结果限定在这个domain中
  + filetype:pdf, html, jpeg 限定搜索结果的文件类型
- + relatedto:techrone 给出这个单词的相关结果，可以是近义词
+ + related:techrone 给出这个单词的相关结果，可以是近义词
 
