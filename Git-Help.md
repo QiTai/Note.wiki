@@ -3,6 +3,8 @@
   * ssh -T git@bitbucket.org
 
 # Note
+ + After git init, how to add remote repo url to local git repo config
+  * git remote add -f origin git@github.com:QiTai/fftw.git
  + Checkout history n commits before HEAD
   * git checkout HEAD~n
  + Reverting Working Copy to Most Recent Commit
