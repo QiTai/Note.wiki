@@ -18,6 +18,63 @@
   }
   X x; //error
   ```
++ An classical bug related to operato= returing object rather than reference
+ ```C++
+#include <iostream>
+#include <vector>
+
+using std::cout;
+using std::endl;
+
+class B {
+public:
+	B() { _array_ptr = NULL; }
+	B(int h) {
+		_h = h; 
+		_array_ptr = new int[h]; 
+		memset(_array_ptr, 111, _h * sizeof(int));
+	}
+	B(const B& rhs) : _h(rhs._h) {
+		// error : because here _array_ptr may be any value that's originally in memory (not equal NULL), but this does not mean _array_ptr has been allocated memory!
+		// so when use memcpy to a non-allocated _array_ptr, there will be errors;
+		if (_array_ptr == NULL)
+			_array_ptr = new int[rhs._h];
+		else
+			cout << _array_ptr << endl;
+		memcpy(_array_ptr, rhs._array_ptr, _h * sizeof(int));
+	}
+	B operator=(const B& rhs) {
+		_h = rhs._h;
+		if (_array_ptr == NULL)
+			_array_ptr = new int[_h];
+		memcpy(_array_ptr, rhs._array_ptr, _h * sizeof(int));
+		return *this;
+	}
+	~B() { 
+		if (_array_ptr != NULL) 
+			delete[] _array_ptr; 
+	}
+
+private:
+	int _h;
+	int *_array_ptr;
+};
+class A {
+public:
+	A(int a) {
+		B tmp(3);
+		b = tmp;
+	}
+private:
+	B b;
+	int _a;
+};
+
+int main() {
+	A a(5);
+	return 0;
+}
+ ```
 
 + Move Semantics
  * [C++11 Tutorial: Introducing the Move Constructor and the Move Assignment Operator](http://blog.smartbear.com/c-plus-plus/c11-tutorial-introducing-the-move-constructor-and-the-move-assignment-operator/)
