@@ -1,3 +1,7 @@
+# diff & patch
+ + diff A.txt B.txt > AB.patch
+ + patch A.txt -i AB.patch -o Anew.txt
+
 # Valgrind
  + valgrind --log-file=filename.debug ./acotsp -i d198.tsp
 
