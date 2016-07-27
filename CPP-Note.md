@@ -1,4 +1,8 @@
 # Note
++ exception
+
+> If a function throws an exception not listed in its exception specification, the function unexpected(), defined in the C++ standard library, is invoked. The default behavior of unexpected() is to call terminate(). (In some situations, it may be necessary to override the actions performed by unexpected(). The C++ standard library provides a mechanism to override the default behavior of unexpected(). [STROUSTRUP97] discusses this in more detail.)
+
 + iomanip
 ```cpp
 #inlcude <iomanip>
