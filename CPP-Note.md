@@ -1,4 +1,20 @@
 # Note
++ const 
+```cpp
+    int a = 2;
+	int b = 3;
+	const int *p(&a);
+	p = &b;					// OK
+	//*p = b;				// ERROR
+	
+	int *const p2(&a);
+	*p2 = b;				// OK
+	//p2 = &b;				// ERROR
+
+	const int *const p3(&a);
+	//p3 = &b;				// ERROR
+	//*p3 = &b;				// ERROR
+```
 + [reverse_iterator::base()](http://stackoverflow.com/questions/16609041/c-stl-what-does-base-do)
 ```cpp
     std::vector<int> myvector;
