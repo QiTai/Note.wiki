@@ -1,4 +1,10 @@
 # Note
++ sort on array
+```cpp
+    int a[] = { 4, 5, 2, 10, 9 };
+	std::sort(a, a + 5);
+	std::copy(a, a + 5, std::ostream_iterator<int>(std::cout, " "));
+```
 + const 
 ```cpp
     int a = 2;
