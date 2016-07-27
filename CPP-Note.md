@@ -1,4 +1,57 @@
 # Note
++ [reverse_iterator::base()](http://stackoverflow.com/questions/16609041/c-stl-what-does-base-do)
+```cpp
+    std::vector<int> myvector;
+	for (int i = 0; i<10; i++) myvector.push_back(i);
+
+	typedef std::vector<int>::iterator iter_type;
+
+	std::reverse_iterator<iter_type> rev_end(myvector.begin());
+	std::reverse_iterator<iter_type> rev_begin(myvector.end());
+
+	for (iter_type it = rev_end.base(); it != rev_begin.base(); ++it)
+		std::cout << ' ' << *it;
+	std::cout << '\n';
+	std::cout << "==========================" << std::endl;
+	// PRINT  0 1 2 3 4 5 6 7 8 9
+
+	for (std::reverse_iterator<iter_type> it = myvector.rbegin(); it != myvector.rend(); it++) // mind : it++ not it--
+		std::cout << ' ' << *it;
+	std::cout << '\n';
+	// PRINT  9 8 7 6 5 4 3 2 1 0
+
+	std::cout << "==========================" << std::endl;
+	std::vector<int> v1{ 0, 1, 2, 3, 4 };
+	auto i = find(begin(v1), end(v1), 2);
+
+	std::cout << *i << std::endl;						// PRINT 2
+
+	std::reverse_iterator<decltype(i)> ri(i); 
+	std::cout << *ri << std::endl;						// PRINT 1
+	std::cout << *(ri.base()) << std::endl;				// PRINT 2
+
+	auto j = v1.begin();
+	std::reverse_iterator<decltype(j)> rj(j);
+	//std::cout << *rj << std::endl;					// ERROR
+	std::cout << *(rj.base()) << std::endl;				// PRINT 0
+
+	std::cout << "==========================" << std::endl;
+
+	std::vector<int> v;
+	for (int i = 0; i < 5; i++) {
+		v.push_back(i);
+	}
+	std::cout << *(std::find(v.rbegin(), v.rend(), 2)) << std::endl;                // PRINT 2
+	std::cout << *(std::find(v.rbegin(), v.rend(), 2).base()) << std::endl;;		// PRINT 3
+	v.erase(std::find(v.rbegin(), v.rend(), 2).base());
+	std::copy(v.begin(), v.end(), std::ostream_iterator<int>(std::cout, " "));		// PRINT 0 1 2 4
+	std::cout << std::endl;
+	std::cout << *(std::find(v.rbegin(), v.rend(), 1)) << std::endl;				// PRINT 1
+	cout << *(std::find(v.rbegin(), v.rend(), 1).base()) << endl;					// PRINT 2
+	v.insert(std::find(v.rbegin(), v.rend(), 1).base(), 10);
+	std::copy(v.begin(), v.end(), std::ostream_iterator<int>(std::cout, " "));		// PRINT 0 1 10 2 4
+	std::cout << std::endl;
+```
 + [STL Algorithm](http://en.cppreference.com/w/cpp/algorithm)
 + [functional](http://www.cplusplus.com/reference/functional/)
 + [How to choose between map and unordered_map?](http://stackoverflow.com/questions/13799593/how-to-choose-between-map-and-unordered-map)
