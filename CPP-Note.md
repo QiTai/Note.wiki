@@ -1,4 +1,20 @@
 # Note
++ namespace
+```cpp
+namespace { static int n; }
+
+namespace A {
+	namespace { static int n; }
+}
+using namespace A;
+
+int main() {
+	::n = 5;	// ERROR
+	n = 5;		// ERROR
+
+	return 0;
+}
+```
 + sort on array
 ```cpp
     int a[] = { 4, 5, 2, 10, 9 };
