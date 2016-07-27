@@ -3,7 +3,7 @@
 ```cpp
     int a[] = { 4, 5, 2, 10, 9 };
 	std::sort(a, a + 5);
-	std::copy(a, a + 5, std::ostream_iterator<int>(std::cout, " "));
+	std::copy(a, a + 5, std::ostream_iterator<int>(std::cout, " ")); // PRINT 2 4 5 9 10
 ```
 + const 
 ```cpp
