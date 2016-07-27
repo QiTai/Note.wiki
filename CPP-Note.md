@@ -1,4 +1,18 @@
 # Note
++ iomanip
+```cpp
+#inlcude <iomanip>
+int main() {
+    int n;
+	std::cin >> n;								// INPUT 21
+	std::cout << n << ' '						// PRINT 21
+		<< std::hex << n << ' '					// PRINT 15
+		<< std::dec << n << ' '					// PRINT 21
+		<< std::oct << n << ' '					// PRINT 25
+		<< std::setbase(10) << n << std::endl;	// PRINT 21
+    return 0;
+}
+```
 + namespace
 ```cpp
 namespace { static int n; }
