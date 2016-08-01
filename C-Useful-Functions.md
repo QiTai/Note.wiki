@@ -16,5 +16,8 @@ while (!feof(fp)) {
 }
 ```
 
+### Sort
++ qsort()
+
 ### miscellany
 + calloc *difference between malloc and calloc is that calloc initialize the allocated space 0 while malloc doesn't*
