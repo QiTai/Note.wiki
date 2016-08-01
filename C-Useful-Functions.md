@@ -15,3 +15,6 @@ while (!feof(fp)) {
         count++;
 }
 ```
+
+### miscellany
++ calloc *difference between malloc and calloc is that calloc initialize the allocated space 0 while malloc doesn't*
