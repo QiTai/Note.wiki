@@ -5,6 +5,9 @@
 # Note
  + After git init, how to add remote repo url to local git repo config
   * git remote add -f origin git@github.com:QiTai/fftw.git
+ + want to download remote new branch to local PC
+  * git fecth origin
+  * git checkout newbranch
  + Checkout history n commits before HEAD
   * git checkout HEAD~n
  + Reverting Working Copy to Most Recent Commit
