@@ -5,8 +5,102 @@
 	+ 每次使用ADT服务子程序时都明确指明实例 CreateFont(fontId) DeleteFont(fontId) SetCurrentFont(fontId)
 	+ 明确地向ADT服务子程序提供所要用到的数据，（声明Font数据类型，并把它传给ADT中每一个服务子程序）
 	+ 使用隐含实例（倍加小心） SetCurrentFont(fontId)一旦设置了当前字体，其他所有服务子程序在被调用时都会使用这个当前字体，但这也意味着，你必须在用到字体操作的所有代码中跟踪当前的字体实例。
-	  	
 
+#### 6.2 Good Class Interfaces
++ Good Abstraction
+	+ 类的接口应该展现一致的抽象层次，下面是一个反例
+```cpp
+class EmplyeeCensus: public ListContainer {
+public:
+	void AddEmployee(Employee employee);
+	void RemoveEmployee(Employee employee);
+
+	Employee NextItemList();   	|
+	Employee FirstItem();		|--> different level
+	Employee LastItem();		|
+
+}
+// 有着一致抽象层次的类接口
+class EmployeeCensus {
+public:
+	void AddEmployee(Employee employee);
+	void RemoveEmployee(Employee employee);
+	Employee NextEmployee();
+	Employee FirstEmployee();
+	Employee LastEmployee();
+private:
+	ListContainer m_EmployeeList();
+}
+```
+	+ 尽量让接口可编程，而不是表达语义；可编程的部分由编译器强制性的要求，而语义部分则由“本接口将会被怎样使用”的假定组成，而这些是无法通过编译器来强制实施的。语义接口应通过注释说明，但尽量少用，尽量使用Assert和其他的可编程技术实现。因为一个借口中任何无法通过编译器强制实施的部分，都有可能被误用。
++ Good Encapsulation
+	+ NOTE: 设计精良的模块和设计糟糕的模块的唯一最大区别就是对其他模块隐藏本模块内部数据和其他实现细节的程度
+	+ 避免把私用的实现细节放入类的接口中
+```cpp
+class Employee {
+public: 
+	Employee(
+		FullName name, 
+		String address,
+		String homePhone,
+		TaxId taxIdNumber,
+		JobClassification jobClass
+	);
+	FullName GetName() const;
+	String GetAddress() const;
+private:
+	String m_Name;       	|
+	String m_Address;		|-->暴露了实现细节
+	int m_jobClass;			|
+}
+// 隐藏类的实现细节 Effective C++
+class Employee {
+public:
+	Employee( );
+private:
+	EmployeeImplementation *m_implementation; |将实现隐藏在指针之后
+}
+```
+	+ 避免使用友元类
+	+ 不要因为一个子程序里仅使用公用子程序，就把它归入公开接口
+	+ 让阅读代码比编写代码更方便
+	+ 要格外警惕从语义上破坏封装性:每当你发现自己是通过查看类的内部实现来得知该如何使用这个类的时候，你就不是在针对接口编程了，而是在透过接口针对内部实现编程了，封装性就破坏了，那么抽象能力就快要遭殃了
+	+ 避免过于紧密的耦合关系
+
+#### 6.3 Design and Implementation Issues
++ Containment("has a" Relationships)
+	+ 在万不得已时通过private继承来实现“有一个”的关系
+	+ 警惕有超过7个数据成员的类：研究表明，人们在做其他事情时能记住的离散项目的个数是7-9;如果有超过7个数据成员类，请考虑分解为更小的类;
++ Inheritance("is a" Relationships) 
+	+ 要么使用继承进行详细说明，要么就不要用它，如果某个类并未涉及为可被继承，就应该把它的成员定义为Non-virtual(c++)/final(Java)
+	+ 遵循Liskov替换原则(Liskov Substitution Principle, LSP):派生类必须能通过基类的接口而被使用，且使用者无须了解两者之间的差异
+	+ 派生类中的成员函数不要与基类中不可覆盖的成员函数同名
+	+ 派生后覆盖了某个子程序，但在其中没做任何操作，这种情况也值得怀疑
+	+ 尽量使用多态，避免大量的类型检查
+```cpp
+//使用多态来替代的case语句
+switch ( shape.type ) {
+	case Shape_Circle:
+		shape.DrawCircle();
+		break;
+	case Shape_Square:
+		shape.DrawSquare();
+		break;
+}
+//应该直接
+shape.Draw();
+```
+	+ 尽量避免多重继承，其主要用途是定义“混合体”
+	+ 如果多个类共享数据而非行为，应该创建这些类可以包含的共有对象
+	+ 如果多个类共享行为而非数据，应该让它从共同的基类继承而来，并在基类里定义共用的子程序
+	+ 如果多个类既共享数据也共享行为，应该让它们从一个共同的基类继承，并在基类里定义共有的数据和子程序。
+	+ 当你想由基类控制接口时，使用继承；当你想自己控制接口时，使用包含。
++ Member Functions and Data
+	+ 对其他类的子程序的间接调用要尽可能少
+	+ 一般来说，应尽量减少类和类之间相互合作的范围
++ Constructors
+	+ 如果可能，应该在所有的构造函数中初始化所有的数据成员(防御式编程)
+	+ 优先使用深层复本，除非论证可行，才采用浅层复本 
 
 
 ### 7 High-Quality Routines
@@ -135,3 +229,4 @@ for (teamIndex = 0; teamIndex < teamCount; teamIndex++) {
 
 #### 11.7 Kinds of Names to Avoid
 + 避免在名字中使用数字，如file1, file2,请考虑更好的选择
+
