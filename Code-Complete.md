@@ -9,59 +9,63 @@
 #### 6.2 Good Class Interfaces
 + Good Abstraction
 	+ 类的接口应该展现一致的抽象层次，下面是一个反例
-```cpp
-class EmplyeeCensus: public ListContainer {
-public:
-	void AddEmployee(Employee employee);
-	void RemoveEmployee(Employee employee);
 
-	Employee NextItemList();   	|
-	Employee FirstItem();		|--> different level compared with former two methods
-	Employee LastItem();		|
+		```cpp
+		class EmplyeeCensus: public ListContainer {
+		public:
+			void AddEmployee(Employee employee);
+			void RemoveEmployee(Employee employee);
 
-}
-// 有着一致抽象层次的类接口
-class EmployeeCensus {
-public:
-	void AddEmployee(Employee employee);
-	void RemoveEmployee(Employee employee);
-	Employee NextEmployee();
-	Employee FirstEmployee();
-	Employee LastEmployee();
-private:
-	ListContainer m_EmployeeList();
-}
-```
+			Employee NextItemList();   	|
+			Employee FirstItem();		|--> different level compared with former two methods
+			Employee LastItem();		|
+
+		}
+		// 有着一致抽象层次的类接口
+		class EmployeeCensus {
+		public:
+			void AddEmployee(Employee employee);
+			void RemoveEmployee(Employee employee);
+			Employee NextEmployee();
+			Employee FirstEmployee();
+			Employee LastEmployee();
+		private:
+			ListContainer m_EmployeeList();
+		}
+		```
 
 	+ 尽量让接口可编程，而不是表达语义；可编程的部分由编译器强制性的要求，而语义部分则由“本接口将会被怎样使用”的假定组成，而这些是无法通过编译器来强制实施的。语义接口应通过注释说明，但尽量少用，尽量使用Assert和其他的可编程技术实现。因为一个借口中任何无法通过编译器强制实施的部分，都有可能被误用。
+
 + Good Encapsulation
 	+ NOTE: 设计精良的模块和设计糟糕的模块的唯一最大区别就是对其他模块隐藏本模块内部数据和其他实现细节的程度
 	+ 避免把私用的实现细节放入类的接口中
-```cpp
-class Employee {
-public: 
-	Employee(
-		FullName name, 
-		String address,
-		String homePhone,
-		TaxId taxIdNumber,
-		JobClassification jobClass
-	);
-	FullName GetName() const;
-	String GetAddress() const;
-private:
-	String m_Name;       	|
-	String m_Address;		|-->暴露了实现细节
-	int m_jobClass;			|
-}
-// 隐藏类的实现细节 Effective C++
-class Employee {
-public:
-	Employee( );
-private:
-	EmployeeImplementation *m_implementation; |将实现隐藏在指针之后
-}
-```
+
+		```cpp
+		class Employee {
+		public: 
+			Employee(
+				FullName name, 
+				String address,
+				String homePhone,
+				TaxId taxIdNumber,
+				JobClassification jobClass
+			);
+			FullName GetName() const;
+			String GetAddress() const;
+		private:
+			String m_Name;       	|
+			String m_Address;		|-->暴露了实现细节
+			int m_jobClass;			|
+		}
+		// 隐藏类的实现细节 Effective C++
+		class Employee {
+		public:
+			Employee( );
+		private:
+			EmployeeImplementation *m_implementation; |将实现隐藏在指针之后
+		}
+		```
+
 	+ 避免使用友元类
 	+ 不要因为一个子程序里仅使用公用子程序，就把它归入公开接口
 	+ 让阅读代码比编写代码更方便
@@ -78,19 +82,21 @@ private:
 	+ 派生类中的成员函数不要与基类中不可覆盖的成员函数同名
 	+ 派生后覆盖了某个子程序，但在其中没做任何操作，这种情况也值得怀疑
 	+ 尽量使用多态，避免大量的类型检查
-```cpp
-//使用多态来替代的case语句
-switch ( shape.type ) {
-	case Shape_Circle:
-		shape.DrawCircle();
-		break;
-	case Shape_Square:
-		shape.DrawSquare();
-		break;
-}
-//应该直接
-shape.Draw();
-```
+		
+		```cpp
+		//使用多态来替代的case语句
+		switch ( shape.type ) {
+			case Shape_Circle:
+				shape.DrawCircle();
+				break;
+			case Shape_Square:
+				shape.DrawSquare();
+				break;
+		}
+		//应该直接
+		shape.Draw();
+		```
+
 	+ 尽量避免多重继承，其主要用途是定义“混合体”
 	+ 如果多个类共享数据而非行为，应该创建这些类可以包含的共有对象
 	+ 如果多个类共享行为而非数据，应该让它从共同的基类继承而来，并在基类里定义共用的子程序
@@ -122,19 +128,21 @@ shape.Draw();
 #### 7.5 How to Use Routine Parameters
 + 按照输入-修改-输出的顺序排列参数(C函数库中所有会被修改的参数都列在最前面)
 + 考虑in/out关键字,以下是一种C++的实现方式，但是并不推荐
-```cpp
-#define IN
-#define OUT
-void InvertMatrix(
-	IN Matrix originalMatrix,
-	OUT Matrix *resultMatrix
-)
+	
+	```cpp
+	#define IN
+	#define OUT
+	void InvertMatrix(
+		IN Matrix originalMatrix,
+		OUT Matrix *resultMatrix
+	)
 
-void ChangeSentenceCase(
-	IN StringCase desireCase,
-	IN OUT Sentence *sentenceToEdit.
-)
-```
+	void ChangeSentenceCase(
+		IN StringCase desireCase,
+		IN OUT Sentence *sentenceToEdit.
+	)
+	```
+
 + 如果几个子程序使用了类似的参数，应该是这些参数的顺序保持一致
 + 把状态或出错变量放在最后
 + 不要把子程序的参数用作工作变量
@@ -149,10 +157,13 @@ void ChangeSentenceCase(
 
 #### 7.7 Macro Routine and Inline Routines
 + 把宏表达式整个包含在括号里
+
 ```cpp
 #define Cube(a) ((a) * (a) * (a))
 ```
+
 + 把含有多条语句的宏用大括号括起来(用宏替代函数是很糟糕的编程，不要使用)
+
 ```cpp
 #define LookupEntry(key, index) { \
 	index = (key - 10) / 5; \
@@ -160,6 +171,7 @@ void ChangeSentenceCase(
 	index = max(index, MIN_INDEX); \
 }
 ```
+
 + Limitations on the Use of Macro Routines
 	+ C++取代宏的方案
 		+ const代替常量
@@ -180,6 +192,7 @@ void ChangeSentenceCase(
 
 #### 11.2 Naming Specific Types of Data
 + Naming Loop Indexes: 如果循环很短，可以使用i,j,k. 但是如果存在循环嵌套，就应该给循环变量赋予更长的名字以提高可读性；
+
 ```java
 for (teamIndex = 0; teamIndex < teamCount; teamIndex++) {
 	for (eventIndex = 0; eventIndex < eventCount[teamIndex]; eventIndex++) {
@@ -187,6 +200,7 @@ for (teamIndex = 0; teamIndex < teamCount; teamIndex++) {
 	}
 }
 ```
+
 + Naming Status Variables: 为状态变量取一个比flag更好的名字，尽量避flag, statusflag之类的名字（过了一段时间基本上也就记不得这是什么状态），而应该取dataReady, charaterType, reportType, recalcNeeded之类一看就知道状态含义的名字。
 + Naming for Temporary Variables: 尽量减少temp,x之类的命名，相反temp变量如果有实际意义，给出实际意义的命名。
 + Naming Boolean Variables:
