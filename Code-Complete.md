@@ -16,7 +16,7 @@ public:
 	void RemoveEmployee(Employee employee);
 
 	Employee NextItemList();   	|
-	Employee FirstItem();		|--> different level
+	Employee FirstItem();		|--> different level compared with former two methods
 	Employee LastItem();		|
 
 }
