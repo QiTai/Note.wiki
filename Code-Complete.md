@@ -1,3 +1,4 @@
+[TOC]
 ### 6 Working Classes
 #### 6.1 Class Fundations: Abstraction Data Types (ADTs)
 + 不要让ADT依赖于其存储介质
@@ -182,6 +183,105 @@
 + Inline routines
 	+ 节制使用inline子程序：违反了封装原则，因为C++要求程序员把inline子程序的实现代码写在头文件中
 
+### 8 Denfensive Programming(防御式编程)
+
+#### 8.1 Protecting Your Program from Invalid Inputs
+
+#### 8.2 Assertions
+
+```java
+// Java断言
+assert denominator != 0 : "denominator is unexpectedly equal to 0.";
+
+```
+
++ 断言主要用于开发和维护阶段，断言只是在开发阶段被编译到目标代码中，而在生成产品代码时并不编译进去
++ Building Your Own Assertion Mechanism
+
+```cpp
+//c++改进的Assert
+#define ASSERT(condition, message) {    \
+    if (!(condition)) {                 \
+        LogError("Assertion failed: ",  \
+            #condition, message);       \
+        exit(EXIT_FAILURE);             \
+    }                                   \
+}
+
+```
+
++ 避免把需要执行的代码放到断言中：当关闭断言功能时，编程器就会把这些代码排除在外了。
++ 用断言来注解并验证前条件和后条件(契约式设计design by contract)
++ 对于高健壮性的代码，应该先使用断言再处理错误。
+
+#### 8.3 Erro-Handling Techniques (错误处理技术)
+
+#### 8.4 Exceptions
++ 把异常当做正常处理逻辑的那种程序，都会遭受到与所有典型意大利面条式代码同样的可读性和可维护性的文星--Andy Hunt and Dave Thomas
++ 只有在真正例外的情况下才抛出异常。 由于调用子程序的代码需要了解调用代码中可能会抛出的异常，因此弱化了封装性。同时，代码的复杂度上升，这与第5章提出的软件的首要技术使命--管理复杂度--是背道而驰的。
+
+#### 8.5 Barricade Your Program to Contain the Damage Caused by Errors
++ Relationship Between Barricade and Assertions
+    + 隔栏外部程序应使用错误处理技术，格兰内部的程序应该使用断言技术
+
+#### 8.6 Debugging Aids
++ Don't Automatically Apply Production Constraints to the Development Version
++ Introduce Debugging Aids Early
++ Use Offensive Programming
++ Plan to Remove Debugging Aids
+    + 使用类似ant和make版本控制工具
+    + 使用内置的预处理器
+    
+    ```cpp
+    #define DEBUG
+    
+    #if defined(DEBUG)
+        // debugging code
+    #endif
+    
+    // 如果不喜欢#if defined()散布在代码的各处，可以用下面的方式
+    
+    #define DEBUG
+    
+    #if defined(DEBUG)
+    #define DebugCode( code_fragment ) { code_fragment }
+    #else
+    #define DebugCode( code_fragment )
+    #endif
+    
+    DebugCode(
+        statement 1;
+        statement 2;
+        ...
+        statement n;
+    );
+    ```
+
+    + 编写自己的预处理器,例如在Java中可以写一个预编译器来处理#BEGIN DEBUG和#END DEBUG关键字，写一个脚本来调用该预编译器，然后再编译经过处理之后的代码
+    + 使用调试存根(debuging stubs)
+    
+    ```cpp
+    // 一段使用调试stub的子程序
+    void DoSomething(
+    	SOME_TYPE *pointer;
+    	...
+    	) {
+    		// check parameter passed in 
+    		CheckPointer(pointer);
+    	}
+    // 在开发阶段，CheckPointer()子程序会对传入的指针进行全面的检查
+    void CheckPointer(void *pointer) {
+    	// 检查1 -- 是否为NULL
+    	// 检查2 -- 地址是否合法
+    }
+    //当代码准备妥当，将要编译为产品时，就可以替换为如下：
+    void CheckPointer(void *pointer) {
+    	// no code; just return to caller
+    }
+    ```
+
+#### 8.7 Determining How Much Defensive Programming to Leaving in Production Code
+#### 8.8 Being Defensive About Defensive Programming
 
 ### 11 The Power of Variable Names
 #### 11.1 Considerations in Choosing Good Names
@@ -244,4 +344,5 @@ for (teamIndex = 0; teamIndex < teamCount; teamIndex++) {
 
 #### 11.7 Kinds of Names to Avoid
 + 避免在名字中使用数字，如file1, file2,请考虑更好的选择
+
 
