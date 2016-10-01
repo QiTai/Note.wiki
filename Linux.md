@@ -1,3 +1,7 @@
+# xargs
+ + sudo find /tmp -name "*.pyc" | xargs rm -rf
+
+
 # diff & patch
  + diff A.txt B.txt > AB.patch
  + patch A.txt -i AB.patch -o Anew.txt
