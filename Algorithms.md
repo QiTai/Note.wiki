@@ -43,3 +43,171 @@ int main() {
 	return 0;
 }
 ```
+
+### string to int
+```cpp
+class Solution {
+public:
+	int myAtoi(string str) {
+	    
+		size_t i = 0;
+		bool minus = false;
+		int sum = 0;
+
+        // handle with space character
+		for (; i < str.size(); ++i) {
+			if (str[i] == ' ')
+				continue;
+			else
+				break;
+		}
+
+        // handle with '+' or '-' character
+		if (i < str.size() && (str[i] == '-' || str[i] == '+')) {
+			minus = str[i] == '-' ? true : false;
+			++i;
+		}
+
+		for (; i < str.size(); ++i) {
+			if (isdigit(str[i])) {
+				// handle with overflow	
+				if (sum > INT_MAX / 10 || sum == INT_MAX / 10 && str[i] - '0' > 7)
+					return minus ? INT_MIN : INT_MAX;
+				else sum = sum * 10 + (str[i] - '0');
+			}
+			else break;
+		}
+		return minus ? -sum : sum;
+	}
+};
+```
+
+### string to float
+```cpp
+#include <iostream>
+#include <string>
+
+using std::endl;
+using std::cout;
+using std::string;
+
+float myAtof(string str) {
+	
+	// negelct all the spaces
+	int i = 0;
+	for (; i < str.size(); i++) {
+		if (str[i] == ' ')
+			continue;
+		else
+			break;
+	}
+
+	// '+' or '-' sign handle
+	int minus = 1;
+	if (i < str.size() && (str[i] == '-' || str[i] == '+')) {
+		minus = str[i] == '-' ? -1 : 1;
+		++i;
+	}
+	
+	// integer part
+	float integer = 0.0;
+	for (; i < str.size(); i++) {
+		if (isdigit(str[i])) {
+			integer = integer * 10 + str[i] - '0';
+		}
+		else {
+			break;
+		}
+	}
+
+	// decimal part
+	float decimal = 0.0;
+	int points = 0;
+
+	// point 
+	if (i < str.size() && str[i] == '.') {
+		i++;
+		for (; i < str.size(); i++) {
+			if (isdigit(str[i])) {
+				decimal = decimal * 10 + str[i] - '0';
+				points++;
+			}
+			else {
+				break;
+			}
+		}
+		// followed by exp
+		if (i < str.size() && (str[i] == 'e' || str[i] == 'E')) {
+			int exp = 0.0;
+			i++;
+			int expMinus = 1;
+
+			if (i < str.size() && (str[i] == '-' || str[i] == '+')) {
+				expMinus = str[i] == '-' ? -1 : 1;
+				i++;
+			}
+
+			for (; i < str.size(); i++) {
+				if (isdigit(str[i])) {
+					exp = exp * 10 + str[i] - '0';
+				}
+				else {
+					break;
+				}
+			}
+			return minus * (integer + decimal / pow(10, points)) * pow(10, expMinus * exp);
+		}
+		// followed by other non-exp and non-digit character
+		else {
+			return minus * (integer + decimal / pow(10, points));
+		}
+
+	}
+	// exp
+	else if (i < str.size() && (str[i] == 'e' || str[i] == 'E')) {
+		int exp = 0.0;
+		i++;
+		int expMinus = 1;
+
+		if (i < str.size() && (str[i] == '-' || str[i] == '+')) {
+			expMinus = str[i] == '-' ? -1 : 1;
+			i++;
+		}
+
+		for (; i < str.size(); i++) {
+			if (isdigit(str[i])) {
+				exp = exp * 10 + str[i] - '0';
+			}
+			else {
+				break;
+			}
+		}
+		return minus * (integer * pow(10, expMinus * exp));
+	}
+	// there are non '.' 'E' 'e' '[0-9]' character, ignore it, only return former integer;
+	else {
+		return minus * integer;
+	}
+
+	// start non-space character is not digit or '+' or '-', then return 0.0;
+	// return 0.0;
+}
+
+int main() {
+	cout << myAtof("    ") << endl;
+	cout << myAtof("   12.") << endl;
+	cout << myAtof("   1.2") << endl;
+	cout << myAtof("-13.24") << endl;
+	cout << myAtof("   -15.27e3") << endl;
+	cout << myAtof("   -16.29e-3") << endl;
+	cout << myAtof("   -41.26e-10.4") << endl;
+	cout << myAtof("   -1e-3") << endl;
+	cout << myAtof("   +134de-3a") << endl;
+	cout << myAtof("   1.3e3a") << endl;
+	cout << myAtof("   a") << endl;
+	cout << myAtof("   +a") << endl;
+	cout << myAtof("   13.25ra") << endl;
+	cout << myAtof("   14ra.3") << endl;
+	return 0;
+}
+```
