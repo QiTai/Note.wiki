@@ -1,4 +1,4 @@
-### QuickSort
+### QuickSort (refer to Introduction to Algorithms)
 ```cpp
 #include <iostream>
 #include <vector>
@@ -44,7 +44,7 @@ int main() {
 }
 ```
 
-### string to int
+### string to int (Leetcode)
 ```cpp
 class Solution {
 public:
@@ -82,7 +82,7 @@ public:
 };
 ```
 
-### string to float
+### string to float (written by me)
 ```cpp
 #include <iostream>
 #include <string>
