@@ -211,3 +211,6 @@ int main() {
 	return 0;
 }
 ```
+
+### Algorithms Related to List(链表) 
++ Refer to [List](https://github.com/QiTai/oldblog/blob/gh-pages/blog-src/blog/C/posts/25.mkd)
