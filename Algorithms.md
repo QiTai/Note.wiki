@@ -217,5 +217,5 @@ int main() {
 + 双指针的方法用的很多！！！
 
 ### Algorithms Related to Tree(树)
-+ recursive algorithm is used mostly!!!
-+ stack, queue, deque are mostly used as auxilary tool!!!
++ **recursive** algorithm is used mostly!!!
++ **stack, queue, deque** are mostly used as auxilary tool!!!
