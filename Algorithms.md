@@ -219,3 +219,8 @@ int main() {
 ### Algorithms Related to Tree(树)
 + **recursive** algorithm is used mostly!!!
 + **stack, queue, deque** are mostly used as auxilary tool!!!
+
+### NQueens
++ 回溯法
++ 用递归思路会清晰很多
++ 位操作+回溯法+递归 是目前最快的方法
