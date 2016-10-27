@@ -228,3 +228,4 @@ int main() {
 
 ### 蓄水池抽样算法
 + [未知链表长度的情况下从中随机取k个数](http://www.cnblogs.com/longdouhzt/archive/2012/02/28/2371480.html)
++ [Leetcode: Linked List Random Node](https://leetcode.com/problems/linked-list-random-node/)
