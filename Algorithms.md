@@ -215,6 +215,7 @@ int main() {
 ### Algorithms Related to List(链表) 
 + Refer to [List](https://github.com/QiTai/oldblog/blob/gh-pages/blog-src/blog/C/posts/25.mkd)
 + 双指针的方法用的很多！！！
++ fakeHead的技巧用的较多
 
 ### Algorithms Related to Tree(树)
 + **recursive** algorithm is used mostly!!!
