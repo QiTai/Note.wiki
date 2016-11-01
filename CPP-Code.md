@@ -16,6 +16,55 @@ memset(_pIndx, 0, (nCol + 1) * sizeof(int));
 memcpy(_PIndx, rhs._pIndx, (_nCol + 1)*sizeof(int));
 ```
 
++ split a string by a delim, and return a vector of strings containing no delim
+```C++
+// 1. Using stringstream getline
+// NOTE: this solution does not skip empty tokens, so the following will find 4 items, one of which is empty;
+// std::vector<std::string> x = split("one:two::three", ':');
+vector<string> split(const string &s, char delim) {
+	stringstream ss(s);
+	string item;
+	vector<string> tokens;
+	while (geline(ss, item, delim)) {
+		tokens.push_back(item);
+	}
+	return tokens;
+}
+
+// 2. Using string's find function
+// Need to be careful when using substr to truncate the tokens
+void split(const string& s, char delim, vector<string>& v) {
+	auto i = 0;
+	auto pos = s.find(delim);
+	while (pos != string::npos) {
+		v.push_back(s.substr(i, pos - i));
+		i = ++pos;
+		pos = s.find(delim, pos);
+
+		if (pos == string::npos) {
+			v.push_back(s.substr(i, s.length()));
+		}
+	}
+}
+
+// 3. Use std::strtok
+// char* strtok(char* str, const char* delim); 
+// return a pointer to the begining of the next token or NULL if there are no more tokens.
+void split(const string& s, const char* delim, vector<string>& v) {
+	// to avoid modifying original string
+	// first duplicate the original string and return a char pointer then free the memory
+	char *dup = strdup(s.c_str());
+	char *token = strtok(dup, delim);
+	while (token != NULL) {
+		v.push_back(string(token));
+		token = strtok(NULL, delim);
+	}
+	free(dup);
+}
+
+// 4. Use boost tokenizer
+```
+
 + Int2Str, Str2Int, Float2Str, Str2Float 
 
 ```C++
