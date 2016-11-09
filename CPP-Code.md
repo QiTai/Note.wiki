@@ -65,6 +65,70 @@ void split(const string& s, const char* delim, vector<string>& v) {
 // 4. Use boost tokenizer
 ```
 
++ string hex2bin and bin2hex
+
+```cpp
+#include <bitset>
+#include <string>
+#include <iostream>
+#include <sstream>
+#include <algorithm>
+//#include <boost/algorithm/string.hpp>
+
+using namespace std;
+
+const unsigned g_unMaxBits = 32;
+
+string Hex2Bin(const string& s)
+{
+	stringstream ss;
+	ss << hex << s;
+	unsigned n;
+	ss >> n;
+	bitset<g_unMaxBits> b(n);
+
+	unsigned x = 0;
+	
+	// way I: boost way
+	//if (boost::starts_with(s, "0x") || boost::starts_with(s, "0X")) x = 2;
+	
+	// way II: substr
+	if (s.substr(0, 2) == "0x" || s.substr(0, 2) == "0x")
+		x = 2;
+
+	// way III: 
+	//if (strncmp(s.c_str(), "0x", 2) == 0 || strncmp(s.c_str(), "0X", 2) == 0)
+	//	x = 2;
+
+	return b.to_string().substr(32 - 4 * (s.length() - x));
+}
+
+
+string Bin2Hex(const string& s)
+{
+	bitset<g_unMaxBits> bs(s);
+	unsigned n = bs.to_ulong();
+	stringstream ss;
+	ss << hex << n;
+
+	// way I: boost
+	//return "0x" + boost::to_upper_copy(ss.str());
+
+	// way II: transform + toupper
+	string res = ss.str();
+	std::transform(res.begin(), res.end(), res.begin(), ::toupper);
+
+	return "0x" + res;
+}
+
+int main() {
+	cout << "0xA1 => " << Hex2Bin("0xA1") << endl;
+	cout << "B3 => " << Hex2Bin("B3") << endl;
+	cout << "11110001 => " << Bin2Hex("11110001") << endl;
+
+	return 0;
+}
+```
 + Int2Str, Str2Int, Float2Str, Str2Float 
 
 ```C++
