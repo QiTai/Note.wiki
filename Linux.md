@@ -42,6 +42,10 @@
  + For .c 
   * 直接gcc编译
 
+# uninstall software which installed from apt-get install
+  + sudo apt-get purge *
+  + sudo apt-get uninstall *
+
 # Check Linux version
  + cat /etc/issue
 
