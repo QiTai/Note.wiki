@@ -48,6 +48,9 @@
 # Check Linux's bit 
  + getconf LONG_BITG
 
+# Check Ubuntu is amd64 or i386
+ + uname -a
+
 # Miscellany
  + nautilus --> open "Home" directory in Xwindow.
  
