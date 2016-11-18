@@ -95,7 +95,7 @@ int main() {
 
 ```
 
-### 1.3 一摞烙饼的排序
+#### 1.3 一摞烙饼的排序
 ```cpp
 #include <iostream>
 #include <string>
