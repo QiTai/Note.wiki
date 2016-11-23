@@ -1,0 +1,29 @@
+### Software
+
+
+#### Free
++ Alfred
++ Mou (for Markdown)
++ Karabiner + Seil (键盘按键重定义工具)
+
+#### Proprietary
++ MindNode
++ Keyboard Maestro
++ aText
+
+### Develop Tools
++ C++
+	+ XCode
+	+ CLion
+
+
+
+### Shortcut
++ Ctrl + space : 切换输入法
+
+
+### Cooling Thing
+
+
+### Help
++ [Mac的触摸板点击怎样改成拍击](http://jingyan.baidu.com/article/9faa72318a77be473c28cbf6.html)
