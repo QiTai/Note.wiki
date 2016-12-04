@@ -21,6 +21,7 @@
 ### Shortcut
 + Ctrl + space : 切换输入法
 + control+command+空格键 : 输入弹出emoji表情
++ shift + option + cmd + v : 无格式粘贴文本
 
 
 ### Cooling Thing
