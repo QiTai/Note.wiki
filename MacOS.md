@@ -20,6 +20,7 @@
 
 ### Shortcut
 + Ctrl + space : 切换输入法
++ control+command+空格键 : 输入弹出emoji表情
 
 
 ### Cooling Thing
