@@ -10,6 +10,11 @@
 + MindNode
 + Keyboard Maestro
 + aText
++ [Declicious, Delibar](https://www.zhihu.com/question/19550256) 书签工具
++ Quiver Markdown文档编辑器
++ SSH Proxy
++ ScreenFloat(截图后立刻浮动在屏幕上，有这个需求）
++ CopyLess/Paste(剪贴板历史工具）
 
 ### Develop Tools
 + C++
