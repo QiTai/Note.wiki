@@ -1,4 +1,5 @@
 ### StringBuffer vs. String
++ String is immutable, so use String "+" String to realize the concatenation is not efficient; use StringBuffer instead, here is a demo class for StringBuffer.
 ```java
 public class SimpleStringBuffer {
     private char[] buffer;
