@@ -146,7 +146,7 @@ public:
 
 	//
 	// 输出烙饼具体翻转的次数
-	// 
+	//
 	void Output() {
 		for (int i = 0; i < m_nMaxSwap; i++) {
 			printf("%d ", m_SwapArray[i]);
@@ -200,7 +200,7 @@ private:
 
 	//
 	// 寻找当前翻转的上界
-	// 
+	//
 	int LowerBound(int* pCakeArray, int nCakeCnt) {
 		int t, ret = 0;
 
@@ -387,3 +387,55 @@ int main() {
 }
 
 ```
+
+#### 2.4 1的数目
++ 写f(N)用于返回1到N中出现的"1"的个数？
+
+```cpp
+	#include <iostream>
+	#include <assert.h>
+
+	using std::cout;
+	using std::endl;
+
+	int sum1s(int N) {
+		int factor = 1;
+		int count = 0;
+
+		int lowerNum = 0;
+		int curNum = 0;
+		int higherNum = 0;
+
+		while (N / factor != 0) {
+			lowerNum = N - (N / factor) * factor;
+			curNum = N / factor % 10;
+			higherNum = N / (factor * 10);
+
+			switch (curNum) {
+			case 0:
+				count += higherNum * factor;
+				break;
+			case 1:
+				count += higherNum * factor + lowerNum + 1;
+				break;
+			default:
+				count += (higherNum + 1) * factor;
+				break;
+			}
+
+			factor*= 10;
+		}
+		return count;
+
+	}
+
+	int main() {
+		assert(sum1s(123) == 57);
+		assert(sum1s(12) == 5);
+		cout << "ALL TEST PAST" << endl;
+	}
+
+```
+
++ 拓展：将10进制改成2进制，8进制，16进制，又改如何求求解上述问题
+	+ 其实很简单，直接将上述算法中涉及的base由10改为对应的base即可
