@@ -329,3 +329,61 @@ int main() {
 }
 
 ```
+
+
++ 拓展题: 一个数组中有3个数出现的次数大于总数目的1/4,如何在O(1)空间O(n)时间内找出此三个数？
+
+```cpp
+#include <vector>
+#include <iostream>
+#include <algorithm>
+
+using std::cout;
+using std::endl;
+using std::vector;
+
+vector<int> find3MaxTimesNum(vector<int> nums) {
+	int candidate1 = 0, candidate2 = 0, candidate3 = 0;
+	int nTimes1 = 0, nTimes2 = 0, nTimes3 = 0, nTimes4 = 0;
+	for (int i = 0; i < nums.size(); i++) {
+		if (nums[i] == candidate1) {
+			nTimes1++;
+		}
+		else if (nums[i] == candidate2) {
+			nTimes2++;
+		}
+		else if (nums[i] == candidate3) {
+			nTimes3++;
+		}
+		// The above conditions must be tested first!!!
+		else if (nTimes1 == 0) {
+			candidate1 = nums[i];
+			nTimes1++;
+		}
+		else if (nTimes2 == 0) {
+			candidate2 = nums[i];
+			nTimes2++;
+		}
+		else if (nTimes3 == 0) {
+			candidate3 = nums[i];
+			nTimes3++;
+		}
+		else {
+			nTimes1--;
+			nTimes2--;
+			nTimes3--;
+		}
+	}
+	return vector<int> { candidate1, candidate2, candidate3 };
+}
+
+int main() {
+	vector<int> nums{ 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4 };
+	vector<int> res = find3MaxTimesNum(nums);
+	for (int a : res) {
+		cout << a << "\t";
+	}
+	cout << endl;
+}
+
+```
