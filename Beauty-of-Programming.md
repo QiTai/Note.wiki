@@ -294,3 +294,38 @@ int main() {
 	delete pCakeArray;
 }
 ```
+
+### 2. 数字之谜--数字中的技巧
+
+#### 2.3 寻找发帖之王
++ 拓展题：寻找一个数组中出现次数超过一半的数
+
+```cpp
+
+#include <vector>
+#include <iostream>
+
+int findMaxTimesNum(std::vector<int> nums) {
+	int candidate = 0;
+	int nTimes = 0;
+	for (int i = 0; i < nums.size(); i++) {
+		if (nTimes == 0) {
+			candidate = nums[i];
+			nTimes++;
+		}
+		else {
+			if (candidate == nums[i])
+				nTimes++;
+			else
+				nTimes--;
+		}
+	}
+	return candidate;
+}
+
+int main() {
+	std::vector<int> nums{ 3, 1, 3, 1, 5, 1, 6, 1, 2, 1, 1, 1, 2 };
+	std::cout << findMaxTimesNum(nums) << std::endl;
+}
+
+```
