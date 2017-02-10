@@ -221,6 +221,10 @@ int main() {
 + **recursive** algorithm is used mostly!!!
 + **stack, queue, deque** are mostly used as auxilary tool!!!
 
+### Algorithms Related to Array
+
+### Algorithms Related to String
+
 ### NQueens
 + 回溯法
 + 用递归思路会清晰很多
