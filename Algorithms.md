@@ -1,4 +1,5 @@
-### QuickSort (refer to Introduction to Algorithms)
+### Algorithms Related to Sort and Search
+#### QuickSort (refer to Introduction to Algorithms)
 ```cpp
 #include <iostream>
 #include <vector>
@@ -44,7 +45,22 @@ int main() {
 }
 ```
 
-### string to int (Leetcode)
+
+
+### Algorithms Related to List(链表) 
++ Refer to [List](https://github.com/QiTai/oldblog/blob/gh-pages/blog-src/blog/C/posts/25.mkd)
++ 双指针的方法用的很多！！！
++ fakeHead的技巧用的较多
+
+### Algorithms Related to Tree(树)
++ **recursive** algorithm is used mostly!!!
++ **stack, queue, deque** are mostly used as auxilary tool!!!
+
+### Algorithms Related to Array
+
+### Algorithms Related to String
+
+#### string to int (Leetcode)
 ```cpp
 class Solution {
 public:
@@ -82,7 +98,7 @@ public:
 };
 ```
 
-### string to float (written by me)
+#### string to float (written by me)
 ```cpp
 #include <iostream>
 #include <string>
@@ -211,19 +227,6 @@ int main() {
 	return 0;
 }
 ```
-
-### Algorithms Related to List(链表) 
-+ Refer to [List](https://github.com/QiTai/oldblog/blob/gh-pages/blog-src/blog/C/posts/25.mkd)
-+ 双指针的方法用的很多！！！
-+ fakeHead的技巧用的较多
-
-### Algorithms Related to Tree(树)
-+ **recursive** algorithm is used mostly!!!
-+ **stack, queue, deque** are mostly used as auxilary tool!!!
-
-### Algorithms Related to Array
-
-### Algorithms Related to String
 
 ### NQueens
 + 回溯法
