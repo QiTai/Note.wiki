@@ -1,4 +1,8 @@
 ### Algorithms Related to Sort and Search
+#### BinarySearch (keep in mind)
+```cpp
+// to be finished
+```
 #### QuickSort (refer to Introduction to Algorithms)
 ```cpp
 #include <iostream>
