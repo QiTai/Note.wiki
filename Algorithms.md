@@ -60,6 +60,96 @@ int main() {
 
 ### Algorithms Related to String
 #### [KMP](http://blog.csdn.net/v_july_v/article/details/7041827):用于寻找模式串P在文本串S中第一次出现的位置
++ next矩阵算法&KMP算法c++实现
+
+```cpp
+#include <iostream>
+#include <string>
+#include <vector>
+#include <assert.h>
+#include <algorithm>
+
+using std::endl;
+using std::cout;
+using std::string;
+using std::vector;
+
+vector<int> getNext(string str) {
+	int n = str.size();
+	vector<int> next(n + 1, -1);
+	int i = 0, j = -1;
+	while (i < n) {
+		if (j == -1 || str[i] == str[j]) {
+			++i;
+			++j;
+			next[i] = j;
+		}
+		else {
+			j = next[j];
+		}
+	}
+	return next;
+}
+
+// next优化算法
+vector<int> getNextNew(string str) {
+	int n = str.size();
+	vector<int> next(n + 1, -1);
+	int i = 0, j = -1;
+	while (i < n) {
+		if (j == -1 || str[i] == str[j]) {
+			++i;
+			++j;
+			// 改动之处
+			if (str[i] != str[j])
+				next[i] = j;
+			else
+			 	next[i] = next[j];
+		}
+		else {
+			j = next[j];
+		}
+	}
+	return next;
+}
+
+int KMPSearch(string str, string pattern) {
+	vector<int> next = getNext(pattern);
+	//next.pop_back();
+	int i = 0, j = 0;
+	int strLen = str.size(), patternLen = pattern.size();
+	// NOTE: 在while内部不要用str.size(), pattern.size()作比较，这样负数会变成正数作比较
+	while (i < strLen && j < patternLen) {
+		if (j == -1 || str[i] == pattern[j]) {
+			i++;
+			j++;
+		}
+		else {
+			j = next[j];
+		}
+	}
+	if (j = pattern.size())
+		return i - j;
+	else
+		-1;
+}
+
+int main() {
+	string str = "abcdabd";
+	vector<int> next = getNext(str);
+	for_each(next.begin(), next.end(), [](int a) { cout << a << "\t"; });
+	cout << endl;
+
+	string str = "abacababc";
+	string pattern = "abab";
+	cout << endl;
+	cout << KMPSearch(str, pattern) << endl;
+}
+```
+
++ repeated substring pattern(leetcode)
++ shortest panlindrome(leetcode)
++ Implement strStr(leetcode)
 
 #### Panlindrome
 + shortest panlindrome(leetcode)
