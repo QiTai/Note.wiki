@@ -59,7 +59,10 @@ int main() {
 ### Algorithms Related to Array
 
 ### Algorithms Related to String
-+ [KMP](http://blog.csdn.net/v_july_v/article/details/7041827):用于寻找模式串P在文本串S中第一次出现的位置
+#### [KMP](http://blog.csdn.net/v_july_v/article/details/7041827):用于寻找模式串P在文本串S中第一次出现的位置
+
+#### Panlindrome
++ shortest panlindrome(leetcode)
 
 #### string to int (Leetcode)
 ```cpp
