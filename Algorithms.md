@@ -47,7 +47,7 @@ int main() {
 
 
 
-### Algorithms Related to List(链表) 
+### Algorithms Related to List(链表)
 + Refer to [List](https://github.com/QiTai/oldblog/blob/gh-pages/blog-src/blog/C/posts/25.mkd)
 + 双指针的方法用的很多！！！
 + fakeHead的技巧用的较多
@@ -59,13 +59,14 @@ int main() {
 ### Algorithms Related to Array
 
 ### Algorithms Related to String
++ [KMP](http://blog.csdn.net/v_july_v/article/details/7041827):用于寻找模式串P在文本串S中第一次出现的位置
 
 #### string to int (Leetcode)
 ```cpp
 class Solution {
 public:
 	int myAtoi(string str) {
-	    
+
 		size_t i = 0;
 		bool minus = false;
 		int sum = 0;
@@ -86,7 +87,7 @@ public:
 
 		for (; i < str.size(); ++i) {
 			if (isdigit(str[i])) {
-				// handle with overflow	
+				// handle with overflow
 				if (sum > INT_MAX / 10 || sum == INT_MAX / 10 && str[i] - '0' > 7)
 					return minus ? INT_MIN : INT_MAX;
 				else sum = sum * 10 + (str[i] - '0');
@@ -108,7 +109,7 @@ using std::cout;
 using std::string;
 
 float myAtof(string str) {
-	
+
 	// negelct all the spaces
 	int i = 0;
 	for (; i < str.size(); i++) {
@@ -124,7 +125,7 @@ float myAtof(string str) {
 		minus = str[i] == '-' ? -1 : 1;
 		++i;
 	}
-	
+
 	// integer part
 	float integer = 0.0;
 	for (; i < str.size(); i++) {
@@ -140,7 +141,7 @@ float myAtof(string str) {
 	float decimal = 0.0;
 	int points = 0;
 
-	// point 
+	// point
 	if (i < str.size() && str[i] == '.') {
 		i++;
 		for (; i < str.size(); i++) {
