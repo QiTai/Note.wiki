@@ -74,7 +74,9 @@ int main() {
 }
 ```
 
-
+### Algorithms Related to Bit Manipulation(位操作)
++ 在右移操作中，如果是有符号数，则用数字的**符号位**填补最左边的空白。（这在统计负数“二进制中1的个数”要特别注意）
++ 把一个整数减去1之后再与原来的整数做位与运算，得到的结果相当于将整数的二进制表示中的最右边的一个1变为0。这个规律很多地方都有用到!!!
 
 ### Algorithms Related to List(链表)
 + Refer to [List](https://github.com/QiTai/oldblog/blob/gh-pages/blog-src/blog/C/posts/25.mkd)
