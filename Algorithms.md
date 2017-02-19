@@ -82,10 +82,36 @@ int main() {
 + Refer to [List](https://github.com/QiTai/oldblog/blob/gh-pages/blog-src/blog/C/posts/25.mkd)
 + 双指针的方法用的很多！！！
 + fakeHead的技巧用的较多
++ 反转链表 (keep in mind)
+
+```cpp
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     ListNode *next;
+ *     ListNode(int x) : val(x), next(NULL) {}
+ * };
+ */
+class Solution {
+public:
+    ListNode* reverseList(ListNode* head) {
+	    ListNode* prev = NULL;
+	    while (head != NULL) {
+	        ListNode* next = head->next;
+	        head->next = prev;
+	        prev = head;
+	        head = next;
+	    }
+	    return prev;
+    }
+};
+```
 
 ### Algorithms Related to Tree(树)
 + **recursive** algorithm is used mostly!!!
 + **stack, queue, deque** are mostly used as auxilary tool!!!
++ 二叉树中涉及大量的指针操作，每一次使用指针的时候，我们都要问这个指针有没有可能是NULL,如果是NULL该怎么办.(ROBUST)
 
 ### Algorithms Related to Array
 
