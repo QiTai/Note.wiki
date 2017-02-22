@@ -1,6 +1,7 @@
 #### 面试题32：[从1到n整数中1出现的次数](https://www.nowcoder.com/practice/bd7f978302044eee894445e244c7eee6?tpId=13&tqId=11184&tPage=1&rp=1&ru=/ta/coding-interviews&qru=/ta/coding-interviews/question-ranking)
 
 ```cpp
+// WayI : from编程之美
 class Solution {
 public:
     int NumberOf1Between1AndN_Solution(int n)
