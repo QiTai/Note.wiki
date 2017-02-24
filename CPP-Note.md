@@ -5,6 +5,7 @@
 + [C++中虚函数工作原理和(虚)继承类的内存占用大小计算](http://blog.csdn.net/hackbuteer1/article/details/7883531)
 + [2013亚马逊面试题--虚继承的内存模型分析](http://blog.csdn.net/wangqiulin123456/article/details/8059536)
 
+### Miscellany
 + exception
 
 > If a function throws an exception not listed in its exception specification, the function unexpected(), defined in the C++ standard library, is invoked. The default behavior of unexpected() is to call terminate(). (In some situations, it may be necessary to override the actions performed by unexpected(). The C++ standard library provides a mechanism to override the default behavior of unexpected(). [STROUSTRUP97] discusses this in more detail.)
