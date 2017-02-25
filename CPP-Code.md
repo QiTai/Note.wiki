@@ -219,6 +219,8 @@ string int2string(int val) {
 }
 
 // In C: we can use sprintf, just like the following
+char* str;
+int num = 378;
 sprintf(str, "%d", num);
 
 //III : boost lexical_cast; same as float2string
