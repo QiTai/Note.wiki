@@ -218,6 +218,9 @@ string int2string(int val) {
 	return ss.str();
 }
 
+// In C: we can use sprintf, just like the following
+sprintf(str, "%d", num);
+
 //III : boost lexical_cast; same as float2string
 #include <boost/lexical_cast.hpp>
 using boost::lexical_cast;
