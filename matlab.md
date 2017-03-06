@@ -2,9 +2,9 @@
 + easiest way
 
 ```matlab
-B = nestedSortStruct(A, 'name');
-% You can even sort by multiple fields.
-C = nestedSortStruct(A, {'year', 'name'});
+PerfIndexStruct = struct('idx', num2cell(Index), 'perf', num2cell(FreqData{1, i}));    
+[~, newIndex] = sort([PerfIndexStruct(:).perf]);
+SortedPerfIndexStruct{i} = PerfIndexStruct(newIndex);
 ```
 
 + use `sortrows` to sort matrices (numeric or cells) based on specific columns.
