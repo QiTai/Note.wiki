@@ -1,5 +1,16 @@
 # Excellent C++ Code!
 
++ never write something like way I , since s.size() is a unsigned int, and the minus operation could cause overflow, use way II instead!
+```c++
+// way I
+string s("name"); 
+for (int i = 0; i < s.size() - t; i++) { }
+// way II
+int n = s.size();
+for (int i = 0; i < n - t; i++) { }
+```
+
+
 + beautiful way to get words from a ' \n\t' seperated string.
 ```c++
 string str("dog\tcat\ncat dog");
@@ -133,20 +144,7 @@ int main() {
 
 ```C++
 //----------------------string2double---------------------- 
-//Best: C++ 11 feature
-#include <string>
-double string2double(const string& stringNum) {
-	return std::stod(stringNum);
-}
-
-//I : use atof (C function)
-#include <stdlib.h>
-double string2double(const string& stringNum) {
-	double tmp;
-	return atof(stringNum.c_str());
-}
-
-//II : use stringstream
+//I : use stringstream
 #include <stringstream>
 using std::stringstream
 double string2double(const string& stringNum) {
@@ -156,6 +154,20 @@ double string2double(const string& stringNum) {
 	return tmp;
 }
 
+//II : use atof (C function)
+#include <stdlib.h>
+double string2double(const string& stringNum) {
+	double tmp;
+	return atof(stringNum.c_str());
+}
+
+
+//Best: C++ 11 feature
+#include <string>
+double string2double(const string& stringNum) {
+	return std::stod(stringNum);
+}
+
 //III: use boost
 #include <boost/lexical_cast.hpp>
 using boost::lexical_cast;
@@ -163,21 +175,7 @@ double string2double(const string& stringNum) {
 	return lexical_cast<double>(stringNum);
 }
 
-
 //-------------------float2string---------------------------
-//I: C++ 11 feature
-#include <string>
-string float2string(float val) {
-	return std::to_string(val);
-}
-
-//II : boost
-#include <boost/lexical_cast.hpp>
-using boost::lexical_cast;
-string float2string(float val) {
-	return lexical_cast<string>(val);
-}
-
 //I : use stringstream, unless you're worried about performance
 string float2string(float val) {
 	std::stringstream ss;
@@ -186,12 +184,28 @@ string float2string(float val) {
 	return s;
 }
 
+//II: C++ 11 feature
+#include <string>
+string float2string(float val) {
+	return std::to_string(val);
+}
 
+//III : boost
+#include <boost/lexical_cast.hpp>
+using boost::lexical_cast;
+string float2string(float val) {
+	return lexical_cast<string>(val);
+}
 
 //------------------string2int--------------------------------
-//I : stoi c++11 feature
+//I : stringstream; same string2double
+#include <stringstream>
 int string2int(const string& stringNum) {
-	return std::stoi(stringNum);
+  	stringstream ss;
+  	ss.str(stringNum);
+  	int res;
+  	ss >> res;
+  	return res;
 }
 
 //II : atoi (C function)
@@ -200,30 +214,32 @@ int string2int(const string& stringNum) {
 	return atoi(stringNum.c_str());
 }
 
-//III : stringstream; same string2double
-
-
-//-------------------int2string--------------------------------
-//best way c++11 feature
-#include <string>
-string int2string(int val) {
-	string numStr = std::to_string(val);
-	return numStr;
+//III : stoi c++11 feature
+int string2int(const string& stringNum) {
+	return std::stoi(stringNum);
 }
 
-//II : use stringstream; same as float2string
+//-------------------int2string--------------------------------
+//I : use stringstream; same as float2string
 string int2string(int val) {
 	stringstream ss;
 	ss << val;
 	return ss.str();
 }
 
-// In C: we can use sprintf, just like the following
+//II: In C: we can use sprintf, just like the following
 char* str;
 int num = 378;
 sprintf(str, "%d", num);
 
-//III : boost lexical_cast; same as float2string
+//III: best way c++11 feature
+#include <string>
+string int2string(int val) {
+	string numStr = std::to_string(val);
+	return numStr;
+}
+
+//IV : boost lexical_cast; same as float2string
 #include <boost/lexical_cast.hpp>
 using boost::lexical_cast;
 
@@ -579,4 +595,4 @@ HasPtr& HasPtr::operator=(const HasPtr &rhs) {
 ```
 
 
-	
+​	
