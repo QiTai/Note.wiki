@@ -5,6 +5,11 @@
   + ctrl + t(返回跳转)
 + taglist(用于显示源码的整体架构)
   + :Tlist (打开或关闭架构)
++ cscope(比ctags强大，能够找出调用此函数的函数, only for C)
+  + cscope -R .
+  + :cs f c work
+
+
 # grep
 + 在阅读代码时如何快速追踪某个关键词 `grep -n -H -R "REGISTER_LAYER_CREATOR" *`可以在caffe根目录下寻找所有出现REGISTER_LAYER_CREATOR的文件(-H)，并显示第几行(-n), -R递归查找
 
