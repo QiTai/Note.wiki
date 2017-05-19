@@ -1,3 +1,6 @@
+# tmux
++ crtl + b + [ 之后可以用上下键来滚动屏幕
+
 # vim plugin
 + ctags(用于函数跳转,很有用) (refer to [vim 实现跳转的插件TagList+Ctags+Cscope](http://blog.csdn.net/u010670794/article/details/12872691))
   + ctags -R . (在当前目录生成tags文件)
