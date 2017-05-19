@@ -1,5 +1,5 @@
 # vim plugin
-+ ctags(用于函数跳转,很有用)
++ ctags(用于函数跳转,很有用) (refer to [vim 实现跳转的插件TagList+Ctags+Cscope](http://blog.csdn.net/u010670794/article/details/12872691))
   + ctags -R . (在当前目录生成tags文件)
   + ctrl + ](跳转) 
   + ctrl + t(返回跳转)
