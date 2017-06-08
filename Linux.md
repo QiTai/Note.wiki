@@ -1,3 +1,7 @@
+# paste
++ displays the corresponding lines of multiple files side-by-side
++ paste file1.txt file2.txt
+
 # tmux
 + crtl + b + [ 之后可以用上下键来滚动屏幕
 
