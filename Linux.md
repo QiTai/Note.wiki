@@ -1,3 +1,6 @@
+# split
++ split $s $file $split.split.prefix
+
 # paste
 + displays the corresponding lines of multiple files side-by-side
 + paste file1.txt file2.txt
