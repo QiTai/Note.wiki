@@ -1,3 +1,7 @@
+# obtain CPUs/cores of unix server
++ cat /proc/cpuinfo | awk '/^processor/{print $3}' | tail -1
++ grep -c ^processor /proc/cpuinfo
+
 # tr
 + for translating, deleting, squeezing repeated characters
 + read from STDIN and write to STDOUT
