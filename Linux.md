@@ -1,3 +1,5 @@
+# screen(to learn)
+
 # obtain CPUs/cores of unix server
 + cat /proc/cpuinfo | awk '/^processor/{print $3}' | tail -1
 + grep -c ^processor /proc/cpuinfo
