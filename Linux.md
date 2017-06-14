@@ -1,3 +1,14 @@
+# tr
++ for translating, deleting, squeezing repeated characters
++ read from STDIN and write to STDOUT
++ tr [OPTION] SET1 [SET2]
++ tr a-z A-Z 
++ tr [:lower:] [:upper:]
++ tr '{}' '()' < inputfile > outputfile
++ tr -s [:space:] ' ' (squeeze the repetition of spaces to one space)
++ tr -d 't' (delete specified characters 'd')
++ tr -cd [:digit:] (delete non-digit)
+
 # split
 + split $s $file $split.split.prefix
 
