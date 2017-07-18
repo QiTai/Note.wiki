@@ -22,6 +22,7 @@
 	+ XCode
 	+ CLion
 
++ Oh-my-zsh
 
 
 ### Shortcut
