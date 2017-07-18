@@ -23,6 +23,7 @@
 	+ CLion
 
 + Oh-my-zsh
++ amix-vimrc
 
 
 ### Shortcut
