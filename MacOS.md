@@ -18,7 +18,8 @@
 + CopyLess/Paste(剪贴板历史工具）
 
 ### Develop Tools
-+ HomeBrew:之后就可以用 brew install git安装软件
++ HomeBrew:之后就可以用 brew install 安装软件
++ tmux: brew install tmux
 + C++
 	+ XCode
 	+ CLion
