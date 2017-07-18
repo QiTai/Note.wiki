@@ -5,6 +5,7 @@
 + Alfred
 + Mou (for Markdown)
 + Karabiner + Seil (键盘按键重定义工具)
++ iTerm2 (sexy terminal)
 
 #### Proprietary
 + MindNode
