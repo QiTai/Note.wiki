@@ -22,13 +22,13 @@
 ### Develop Tools
 + HomeBrew:之后就可以用 brew install 安装软件
 + tmux: brew install tmux
++ Oh-my-zsh
++ amix-vimrc
 + C++
 	+ XCode
 	+ CLion
-
-+ Oh-my-zsh
-+ amix-vimrc
-
++ Java
+	+ JetBrains
 
 ### Shortcut
 + Ctrl + space : 切换输入法
