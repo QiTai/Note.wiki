@@ -32,6 +32,7 @@
 	+ JetBrains
 	+ jdk
 + matlab
++ windows虚拟机with windows basic developing tools
 
 ### Shortcut
 + Ctrl + space : 切换输入法
