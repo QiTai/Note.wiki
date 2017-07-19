@@ -7,6 +7,7 @@
 + Alfred
 + Mou (for Markdown)
 + sublime (second choice for coding)
++ chrome (with my bookmarks and extension tools)
 + Karabiner + Seil (键盘按键重定义工具)
 + [iTerm2](http://www.iterm2.com/downloads.html) (sexy terminal)
 
@@ -22,6 +23,10 @@
 
 ### Develop Tools
 + HomeBrew:之后就可以用 brew install 安装软件
++ 科学上网
+  + brew install shadowsocks-libev
+  + revise /usr/local/etc/shadowsocks-libev.json
+  + 修改Safari浏览器代理为socks5,服务器填127.0.0.1,端口同json一致,用户名密码留空即可
 + tmux: brew install tmux
 + Oh-my-zsh
 + amix-vimrc & my-vimrc(从百度云SetupForLinux可以下载)
