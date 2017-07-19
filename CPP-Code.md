@@ -11,7 +11,7 @@ for (int i = 0; i < n - t; i++) { }
 ```
 
 
-+ beautiful way to get words from a ' \n\t' seperated string.
++ beautiful way to get words from a '\n\t ' seperated string.
 ```c++
 string str("dog\tcat\ncat dog");
 string word;
