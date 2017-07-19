@@ -17,7 +17,7 @@
 + matlab
 + python
 + Xshell
-+ putty
++ putty(putty-colors-zenburn)
 + sublime
 + atom
 + Typora(for md file)
