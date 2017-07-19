@@ -3,6 +3,7 @@
 
 #### Free
 + 坚果云
++ 百度云
 + Alfred
 + Mou (for Markdown)
 + Karabiner + Seil (键盘按键重定义工具)
