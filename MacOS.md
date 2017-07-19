@@ -29,6 +29,7 @@
 	+ CLion
 + Java
 	+ JetBrains
+	+ jdk
 
 ### Shortcut
 + Ctrl + space : 切换输入法
