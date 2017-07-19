@@ -6,6 +6,7 @@
 + 百度云
 + Alfred
 + Mou (for Markdown)
++ sublime (second choice for coding)
 + Karabiner + Seil (键盘按键重定义工具)
 + [iTerm2](http://www.iterm2.com/downloads.html) (sexy terminal)
 
@@ -23,7 +24,7 @@
 + HomeBrew:之后就可以用 brew install 安装软件
 + tmux: brew install tmux
 + Oh-my-zsh
-+ amix-vimrc
++ amix-vimrc & my-vimrc(从百度云SetupForLinux可以下载)
 + C++
 	+ XCode
 	+ CLion
