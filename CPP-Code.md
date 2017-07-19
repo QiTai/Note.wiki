@@ -1,5 +1,11 @@
 # Excellent C++ Code!
 
++ mind that string constructor
+```c++
+char *buffer;
+string s(buffer); //前提是buffer ！= NULL,否则会segment fault
+```
+
 + never write something like way I , since s.size() is a unsigned int, and the minus operation could cause overflow, use way II instead!
 ```c++
 // way I
