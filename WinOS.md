@@ -1,5 +1,6 @@
 ### Basic Tools
 + Office(Word, Excel, PPT)
++ visio
 + Adobe Reader(PDF)
 + 坚果云
 + 百度云
