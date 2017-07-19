@@ -1,0 +1,24 @@
+### Basic Tools
++ Office(Word, Excel, PPT)
++ Adobe Reader(PDF)
++ 坚果云
++ 百度云
++ chrome
++ Listary (Like SpotLight in Mac)
++ Teamviewer
++ winrar
++ 射手影音播放器
++ 搜狗输入法
+
+### Dev Tools
++ GitHub or git shell
++ Visual Studio 2015
++ jdk & JetBrains for Java
++ matlab
++ python
++ Xshell
++ putty
++ sublime
++ atom
++ Typora(for md file)
++ Vmware(with former Linux Vmware copy)
