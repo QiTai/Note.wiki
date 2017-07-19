@@ -31,6 +31,7 @@
 + Java
 	+ JetBrains
 	+ jdk
++ matlab
 
 ### Shortcut
 + Ctrl + space : 切换输入法
