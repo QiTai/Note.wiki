@@ -7,7 +7,7 @@
 + chrome
 + Listary (Like SpotLight in Mac)
 + Teamviewer
-+ winrar
++ 7-zip
 + 射手影音播放器
 + 搜狗输入法
 
