@@ -20,6 +20,7 @@
 + SSH Proxy
 + ScreenFloat(截图后立刻浮动在屏幕上，有这个需求）
 + CopyLess/Paste(剪贴板历史工具）
++ Movist(for video)
 
 ### Develop Tools
 + HomeBrew:之后就可以用 brew install 安装软件
