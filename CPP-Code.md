@@ -36,7 +36,7 @@ memcpy(_PIndx, rhs._pIndx, (_nCol + 1)*sizeof(int));
 + split a string by a delim, and return a vector of strings containing no delim
 ```C++
 // 1. Using stringstream getline
-// NOTE: this solution can skip empty tokens, so the following will find 3 items
+// NOTE: this solution can skip empty tokens, because the `if` code
 vector<string> split(const string &s, char delim) {
 	stringstream ss(s);
 	string item;
