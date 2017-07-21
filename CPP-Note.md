@@ -45,6 +45,15 @@ int main() {
 	return 0;
 }
 ```
+
++  the compator's difference in sort and priority_queue
+
+```cpp
+sort(nums.begin(), nums.end(), less<int>)= sort(nums.begin(), nums.ends()) : sort the array low -> high
+priority_queue<int, vector<int>, less<int>) = priority_queue<int>: produce a max heap;
+priority_queue<int, vector<int>, greater<int>): produce a min heap;
+```
+
 + sort on array
 ```cpp
     int a[] = { 4, 5, 2, 10, 9 };
