@@ -31,6 +31,7 @@
 + tmux: brew install tmux
 + Oh-my-zsh
 + amix-vimrc & my-vimrc(从百度云SetupForLinux可以下载)
++ [autojmp](https://github.com/wting/autojump)
 + C++
 	+ XCode
 	+ CLion
