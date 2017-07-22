@@ -38,8 +38,10 @@
 + Java
 	+ JetBrains
 	+ jdk
++ python 
+        + PyCharm
 + matlab
-+ windows虚拟机with windows basic developing tools
++ windows虚拟机with windows Office & basic developing tools
 
 ### Shortcut
 + Ctrl + space : 切换输入法
