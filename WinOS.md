@@ -10,6 +10,8 @@
 + 7-zip
 + 射手影音播放器
 + 搜狗输入法
++ deamon
++ FileZilla
 
 ### Dev Tools
 + GitHub or git shell
