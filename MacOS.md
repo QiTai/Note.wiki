@@ -30,8 +30,9 @@
   + 修改Safari浏览器代理为socks5,服务器填127.0.0.1,端口同json一致,用户名密码留空即可
 + tmux: brew install tmux
 + Oh-my-zsh
+  + plugin = (git autojump)
 + amix-vimrc & my-vimrc(从百度云SetupForLinux可以下载)
-+ [autojmp](https://github.com/wting/autojump)
+
 + C++
 	+ XCode
 	+ CLion
