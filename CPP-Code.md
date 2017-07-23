@@ -1,5 +1,11 @@
 # Excellent C++ Code!
 
++ use C++ list splice to transfer **a element** from list to list in **O(1)**; Note that since list in STL consists of former and next element pointer, it's **O(1)** to insert and remove from list!!!
+```cpp
+   l.splice(l.begin(), l, it); // move the element pointed by it in l to the l.begin()
+```
+
+
 + C++ support for heap
 
   + one way use **priority_queue**
