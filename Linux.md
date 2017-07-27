@@ -1,4 +1,7 @@
-# screen(to learn)
+# check resources usage
++ pidstat -r -p pid x: show resource usage of pid process per x second
+
+# screen like tmux
 
 # obtain CPUs/cores of unix server
 + cat /proc/cpuinfo | awk '/^processor/{print $3}' | tail -1
