@@ -2,6 +2,8 @@
 + pidstat -r -p pid x: show resource usage of pid process per x second
 
 # screen like tmux
++ screen : to start screen
++ Crtl + a : 相当与tmux的Ctrl + b，其他组合键类似
 
 # obtain CPUs/cores of unix server
 + cat /proc/cpuinfo | awk '/^processor/{print $3}' | tail -1
