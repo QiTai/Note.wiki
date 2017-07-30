@@ -11,6 +11,9 @@
 + 当derived class对象经由一个base class指针被删除时，而该base class带着一个non-virtual析构函数，其对象的derived成分没被销毁
 + refer to Effective C++
 
+### B继承A1和A2,那么`A1 *a = & b; (b is an instance of B), a->A2_property`是如何取到内存中b对象中的A2_property属性，因为此时a的地址是指向b对象的起始地址。
++ 答案：对象b中会存有各个基类对象属性的偏移地址，然后通过这个偏移地址来拿到基类的属性
+
 ### C++对象内存分配(考虑虚函数，虚继承)
 + 个人总结：
   + 当一个对象调用虚函数，实际调用过程：找到对象vptr指向的vtbl，然后在vtbl中寻找合适的函数指针,由于父类和子类的vtbl不同，所以调用的函数不同
