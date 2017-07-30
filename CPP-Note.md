@@ -6,6 +6,9 @@
 
 
 ### C++对象内存分配(考虑虚函数，虚继承)
++ 个人总结：
+  + 当一个对象调用虚函数，实际调用过程：找到对象vptr指向的vtbl，然后在vtbl中寻找合适的函数指针,由于父类和子类的vtbl不同，所以调用的函数不同
+  + VTABLE是该类的所有对象共有的，在定义该类时被初始化；而VPTR则是每个类对象都有独立一份的，且在该类对象被构造时被初始化
 + [C++对象内存模型](http://www.cnblogs.com/kekec/archive/2013/01/27/2822872.html)
 + [C++中虚函数工作原理和(虚)继承类的内存占用大小计算](http://blog.csdn.net/hackbuteer1/article/details/7883531)
 + [2013亚马逊面试题--虚继承的内存模型分析](http://blog.csdn.net/wangqiulin123456/article/details/8059536)
