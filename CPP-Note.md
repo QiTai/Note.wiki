@@ -4,6 +4,9 @@
 + It's largely a historical accident. The standard containers (along with iterators and algorithms) were one of the very last additions before the feature set of the standard was frozen. As it happened, they didn't have what they considered an adequate definition of a hash-based map at the time, and there wasn't time to add it before features were frozen, so the original specification included only a tree-based map.
 + C++ 11 added std::unordered_map (as well as std::unordered_set and multi versions of both), which is based on hashing though.
 
+### C++中构造函数可以是虚函数嘛？
++ 不可以，因为虚函数需要虚函数表，如果构造函数都是虚函数的话，而虚函数表在构造之前是不存在的，所以不能构造函数不能是虚函数。
+
 ### Why C++虚析构函数?
 + 当derived class对象经由一个base class指针被删除时，而该base class带着一个non-virtual析构函数，其对象的derived成分没被销毁
 + refer to Effective C++
