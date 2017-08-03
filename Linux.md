@@ -1,3 +1,6 @@
+# extract file from .rar while keeping the original structure
++ unrar x file.rar /path/to/extract
+
 # check resources usage
 + pidstat -r -p pid x: show resource usage of pid process per x second
 
