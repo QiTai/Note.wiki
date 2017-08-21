@@ -1,5 +1,10 @@
 # Note
 
+### C++11 allows in-class initialization of non-static and non-const members!
++ Before C++11, we could only perform in-class initialization on static const members of integral or enumeration type.
+
+### auto&& vs. auto& vs. const auto& vs. const auto&& vs. auto
+
 ###  std::map<> vs. std::unoreder_map<>
 + It's largely a historical accident. The standard containers (along with iterators and algorithms) were one of the very last additions before the feature set of the standard was frozen. As it happened, they didn't have what they considered an adequate definition of a hash-based map at the time, and there wasn't time to add it before features were frozen, so the original specification included only a tree-based map.
 + C++ 11 added std::unordered_map (as well as std::unordered_set and multi versions of both), which is based on hashing though.
