@@ -1,5 +1,20 @@
 # Excellent C++ Code!
 
++ standard code for reading line by line from file
+```cpp
+void readfile(string filename) {
+  ifstream ifs(filename.c_str(), ifstream::in);
+  string line;
+  while (!ifs.eof()) {
+    std::getline(ifs, line);
+    if (line.empty())
+      continue;
+    // TODO: handle with the line
+  }
+  ifs.close();
+}
+``` 
+
 + use C++ list splice to transfer **a element** from list to list in **O(1)**; Note that since list in STL consists of former and next element pointer, it's **O(1)** to insert and remove from list!!!
 ```cpp
    l.splice(l.begin(), l, it); // move the element pointed by it in l to the l.begin()
