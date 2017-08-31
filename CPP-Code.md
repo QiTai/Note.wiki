@@ -1,5 +1,12 @@
 # Excellent C++ Code!
 
++ don't forget the priority operator `&` is lower than operator `==`
+```cpp
+if (nums[i] & nums[j] == 0) 
+// should be
+if ((nums[i] & nums[j]) == 0)
+```
+
 + standard code for reading line by line from file
 ```cpp
 void readfile(string filename) {
