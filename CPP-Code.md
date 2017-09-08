@@ -1,5 +1,13 @@
 # Excellent C++ Code!
 
++ the comparator is different in sort and priority_queue
+```cpp
+priority_queue<int> maxHeap;  
+sort(nums.begin(), nums.end()); // small -> big
+priority_queue<int, vector<int>, greater<int>> minHeap;
+sort(nums.begin(), nums.end(), greater<int>); // big -> small
+```
+
 + don't forget the priority operator `&` is lower than operator `==`
 ```cpp
 if (nums[i] & nums[j] == 0) 
