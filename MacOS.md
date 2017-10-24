@@ -43,6 +43,10 @@
         + PyCharm
 + matlab
 + windows虚拟机with windows Office & basic developing tools
++ ubuntu虚拟机
+   + gsettings set org.gnome.desktop.interface scaling-factor 2（调整整个屏幕For Retina (HiDPI) display support)
+   + gsettings set org.gnome.desktop.interface text-scaling-factor 2(调整字体）
+
 
 ### Shortcut
 + 进程控制器 : command + option + esc
