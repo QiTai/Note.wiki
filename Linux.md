@@ -1,3 +1,6 @@
+# IPython及Linux Shell快捷键
++ refer to 利用Python进行数据分析56页
+
 # extract file from .rar while keeping the original structure
 + unrar x file.rar /path/to/extract
 
