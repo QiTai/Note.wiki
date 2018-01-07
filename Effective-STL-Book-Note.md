@@ -196,3 +196,140 @@ auto_ptr<Widget> pw2(pw1); // pw2指向pw1的Widget,pw1被置为NULL
         else ++i;
     }
     ```
+
+### 11. 理解自定义分配子的合理用法
++ 共享内存示例
+```cpp
+void* mallocShared(size_t bytesNeeded);
+void* freeShared(void* ptr);
+
+template<typename T>
+class SharedMemoryAllocator {
+public:
+    pointer allocate(size_type numObjects, const void *localityHint = 0) {
+        return static_cast<pointer>(mallocShared(numObjects * sizeof(T)));
+    }
+
+    void deallocate(pointer ptrToMemory, size_type numObjects) {
+        freeShared(ptrToMemory);
+    }
+
+};
+
+typedef vector<double, SharedMemoryAllocator<double> > SharedDoubleVec;
+
+SharedDoubleVec v; //创建一个vector,其元素位于共享内存中
+```
+
+### 12. 切勿对STL容器的线程安全性有不切实际的依赖
++ STL只保证：多个线程读是安全的；多个线程对不同的容器做写入操作是安全的.
++ 如果要对一下代码考虑线程安全，则要自己利用锁机制
+```cpp
+vector<int> v;
+vector<int>::iterator first5(find(v.begin(), v.end(), 5));
+if (first5 != v.end()) {
+    *first5 = 0;
+}
+```
++ 把以上代码变成线程安全
+```cpp
+template<typename Container>
+class Lcok {
+public:
+    Lock(const Container& container): c(container) {
+        getMutexFor(c);
+    }
+    ~Lock() {
+        releaseMutexFor(c);
+    }
+private:
+    const Container& c;
+};
+
+vector<int> v;
+{
+    Lock<vector<int> > lock(v);
+    vector<int>::iterator first5(find(v.begin(), v.end(), 5));
+    if (first5 != v.end()) {
+        *first5 = 0;
+    }
+}
+```
+
+### 13: `vector`和`string`优先于动态分配的数组
+
+### 14: 使用`reserve`来避免不必要的重新分配
++ 为了避免重新分配过程中的额外开销(包括原内存的分配和释放,对象的复制和析构，迭代器、指针和引用的失效),如下代码
+```cpp
+vector<int> v;
+for (int i = 1; i <= 1000; ++i) 
+    v.push_back(i);
+// 替换为
+vector<int> v;
+v.reserve(1000);
+for (int i = 1; i <= 1000; ++i)
+    v.push_back(i);
+```
+
+### 15：注意`string`实现的多样性
+
+### 16: 了解如何把`vector`和`string`数据传给旧的API
+```cpp
+void doSomething(const int* pInts, size_t numInts);
+// 可以如下,用&v[0],不要用v.begin()
+if (!v.empty()) {
+    doSomething(&v[0], v.size());
+}
+
+void doSomething(const char* pString);
+// 可以如下
+doSomething(s.c_str());
+```
++ 用来自C API中的元素初始化`vector`
+```cpp
+size_t fillArray(double* pArray, size_t arraySize);
+vector<double> vd(maxNumDoubles);
+vd.resize(fillArray(&vd[0], vd.size()));
+```
+
++ 先让C API把数据写入`vector`中，然后将数据复制到期望最终写入的STL容器中
+```cpp
+size_t fillArray(double* pArray, size_t arraySize);
+vector<double> vd(maxNumDoubles);
+vd.resize(fiilArray(&vd[0], vd.size()));
+deque<int> d(vd.begin(), vd.end());
+list<double> l(vd.begin(), vd.end());
+```
++ 反过来，其他STL也可以先转成`vector`,在调用C API
+
+### 17: 使用"swap技巧"除去多余的容量
++ 使容量从以前的最大值缩减到当前需要的数量,shrink-to-fit
+```cpp
+class Contestant {};
+vector<Contestant> contestants;
+// 下面实现shrink-to-fit
+vector<Contestant>(contestants).swap(contestants);
+``` 
++ `swap`另一种变化形式可以用来清除一个容器，并使容量变为该实现下的最小值
+```cpp
+vector<Contestant> v;
+string s;
+string().swap(s);  // 清除s并把它的容量变得最小
+vector<Contestants>().swap(v);
+```
+
+### 18: 避免使用`vector<bool>`
++ `vector<bool>`不是一个STL容器;其次,它并不存储`bool`
+```cpp
+vector<bool> v;
+bool *pb = &v[0]; //编译不通过的
+// 因为C++中实现的vector<bool>使用了位域，即每个bool仅占一个二进制位
+template<typename Allocator>
+vector<bool, Allocator> {
+public:
+    class reference { };
+    reference operator[](size_type n); //返回代理对象
+}
+```
+
++ 所以不要使用`vector<bool>`,尽量使用`deque<bool>和bitset`来代替
