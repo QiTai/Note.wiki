@@ -499,3 +499,69 @@ efficientAddOrUpdate(MapType& m,
 
 ### 25: 熟悉非标准的散列容器(此条款过时)
 + 自从C++11开始,已经有`unordered_map, unordered_multimap, unordered_set, unordered_multiset`,所以不需要理会`hash_set, hash_multiset, hash_map, hash_multimap`这些第三方库.
+
+# 第四章: 迭代器
+
+### 26: `iterator`优先于`const_iterator,reverse_iterator以及const_reverse_iterator`
++ `reverse_iterator`可以通过`base()`来变为iterator
+ 
+### 27: 使用`distance`和`advance`将容器的`const_iterator`转换成`iterator`
++ 不要试图用`const_cast`来转换，对于(deque, list, set, multiset, map, multimap)编译都通不过不了，因为对于这些容器`const_iterator`和`iterator`都是类，对于(vector, string)能通过编译，大多数STL平台是利用指针作为两者的迭代器，但是可移植性不行，还是不要用.
++ 正确做法如下：
+```cpp
+typedef deque<int> IntDeque;
+typedef IntDeque::iterator Iter;
+typedef IntDeque::const_iterator ConstIter;
+IntDeque d;
+ConstIter ci;
+Iter i(d.begin());
+advance(i, distance<ConstIter>(i, ci));
+
+// 其中distance的声明可以看一看
+template<typename InputIterator>
+typename iterator_traits<InputIterator>::difference_type
+distance(InputIterator first, InputIterator last);
+```
++ 此方法的效率: vector,string, deque是常数时间; 对于双向迭代器是线性时间;这也进一步说明26条的合理性
+
+### 28：正确理解由`reverse_iterator`的`base()`成员函数所产生的`iterator`的用法 
++ 对于如下代码的`iterator`的分布
+```cpp
+vector<int> v;
+v.reserve(5);
+for (int i = 1; i <= 5; ++i) {
+    v.push_back(i);
+}
+vector<int>::reverse_iterator ri = find(v.rbeing(), 
+v.rend(), 3);
+vector<int>::iterator i(ri.base());
+```
+```cpp
+  rend()    ri  rbegin()
+   |        |     |
+   |  1  2  3  4  5  |  
+      |        |     |
+      begin()  i    end()
+```
++ 如果要在一个`reverse_iterator ri`指定位置上插入新元素，则只需在`ri.base()`位置处插入元素即可。对插入操作而言，`ri`和`ri.base`是等价的，`ri.base()`是真正与`ri`对应的`iterator`.
++ 如果要在一个`reverse_iterator ri`指定的位置上删除一个元素，则需要在`ri.base()`前面的位置上执行删除操作。对于删除操作而言，`ri和ri.base()`是不等价的，`ri.base()`不是于`ri`对应的`iterator`，而应该采用下面方式：
+```cpp
+v.erase((++ri).base()); // 不要用v.erase(--ri.base());
+```
+
+### 29: 对于逐个字符的输入请考虑使用`istreambuf_iterator`
++ 如果想把一个文本文件的内容复制到一个`string`对象中（包括空格），下面代码可以：
+```cpp
+ifstream inputFile("interestingData.txt");
+inputFile.unset(ios::skipws); // disable the skipping of whitespace in inputFile
+string fileData((istream_iterator<char>(inputFile)),
+                istream_iterator<char>());
+```
++ 但是由于`istream_iterator`内部使用的`operator>>`函数实际上执行了格式化的输入，每调用一次`operator>>`操作符，都要执行很多附加的操作,效率不高
++ 更好的方式如下：
+```cpp
+ifstream inputFile("interestingData.txt");
+string fileData((istreambuf_iterator<char>(inputFile)),
+                istreambuf_iterator<char>());
+```
++ 会高效很多，不同于`istream_iterator`使用`operatro>>`从输入流的缓冲区中读取下一个字符,而`istreambuf_iterator`直接从流的缓冲区中读取下一个字符`
