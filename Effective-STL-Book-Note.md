@@ -255,7 +255,7 @@ vector<int> v;
     }
 }
 ```
-
+# 第二章: `vector`和`string`
 ### 13: `vector`和`string`优先于动态分配的数组
 
 ### 14: 使用`reserve`来避免不必要的重新分配
@@ -333,3 +333,169 @@ public:
 ```
 
 + 所以不要使用`vector<bool>`,尽量使用`deque<bool>和bitset`来代替
+
+# 第三章 关联容器
+### 19: 理解相等(equality)和等价的(equivalence)的区别
++ `find`算法对相同的定义是相等，是以`operator==`为基础的
++ `set`的`insert`对相同的定义是等价，是以`operator<`为基础的
++ 等价关系是以“在已排序的区间中对象值的相对顺序”为基础的,w1与w2等价的条件如下:
+```cpp
+!(w1 < w2) && !(w2 < w1)
+```
++ 一般情形下,一个关联容器的比较函数并不是`operator<`,甚至也不是`less`,而是用户定义的判别式(predicate).两个对象x和y有等价的值：
+```cpp
+!c.key_comp()(x, y) && !c.key_comp()(y, x)
+```
+
+### 20: 为包含指针的关联容器指定比较类型
++ 假设有一个包含`string*`的`set`,把动物的名字插入到该集合,如果希望遍历时按照字典顺序输出，有以下做法:
+```cpp
+struct StringPrtLess:
+    public binary_function<const string*,
+                           const string*,
+                           bool> {
+    bool operator()(const string *ps1, const string *ps2) const {
+        return *ps1 < *ps2;
+    }
+};
+typedef set<string*, StringPtrLess> StringPtrSet;
+StringPtrSet ssp; // 即可实现要求
+ssp.insert(new string("Apple"));
+ssp.insert(new string("Cat"));
+ssp.insert(new string("Boy"));
+ssp.insert(new string("Dog"));
+transform(ssp.begin(), ssp.end(), ostream_iterator<string>(cout, "\n"), Dereference());
+
+// 另一种方法
+struct DerefenceLess {
+    template<typename PtrType> bool operator()(PtrType pT1, PtrType pT2) const {
+        return *pT1 < *pT2;
+    }
+};
+set<string*, DerefenceLess> sp;
+sp.insert(new string("ice"));
+sp.insert(new string("google"));
+sp.insert(new string("hello"));
+transform(sp.begin(), sp.end(), ostream_iterator<string>(cout, "\n"), Dereference());
+```
+
+### 21: 总是让比较函数在等值情况下返回`false`
++ 考虑一下反例:
+```cpp
+set<int, less_equal<int> > s;
+s.insert(10);
+s.insert(10); //从道理上讲，这一次的insert应该失败，但是由于违反了准则，这一次仍然能够插入，因为!(10A <= 10B) && !(10B <= 10A)
+``` 
++ 比较函数的返回值表明的是按照该函数定义的排列顺序，一个值是否在另一个之前。相等的值从来不会有前后顺序关系，所以，对于相等的值，比较函数应当返回false.
+
+### 22: 切勿直接修改`set`或`multiset`中的键
++ `map`和`multimap`的键是`const`,而`set`和`multiset`不是,但是仍然记住不要改变键部分--元素的这部分会影响容器的排序性。如果改变了这部分内容，那么你可能会破坏该容器，再使用该容器将导致不确定的结果
++ 如果STL平台中`set`的键及非键成分均不允许修改,正确方式如下:先删除，再添加
+```cpp
+EmpIDSet se;
+Employee selectedID;
+EmpIDSet::iterator i = se.find(selectedID);
+if (i != se.end()) {
+    Employee e(*i);
+    e.setTitle("Coporate Deity");
+    se.erase(i++);
+    se.insert(i, e);
+}
+```
+
+### 23: 考虑用排序的`vector`替代关联容器
++ 当使用数据结构的过程明显的分为3个阶段：
+    + 设置阶段：大量的插入元素,几乎所有操作都是插入和删除,几乎没有查找工作
+    + 查找阶段：几乎所有操作都是查找
+    + 重组阶段: 与设置阶段类似
+ 
++ 在保证上述情形下,由于`vector`所用的空间大小少,以及平衡二叉树不能保证的引用局域性,使用排序的`vector`可能比查找标准关联容器更快一些.
+
++ 查找操作几乎从不跟插入和删除操作混在一起时，使用排序的vector代替关联容器才是合理的
+```cpp
+// 设置阶段
+vector<Widget> vw;
+...
+sort(vw.begin(), vw.end());
+
+// 查找阶段
+Widget w;
+...
+if (binary_search(vw.begin(), vw.end(), w))
+...
+vector<Widget>::iterator i = lower_bound(vw.begin(), vw.end(), w);
+
+pair<vector<Widget>::iterator, vector<Widget>::iterator> range = equal_range(vw.begin(), vw.end(), w);
+
+// 重组阶段
+...
+sort(vw.begin(), vw.end());
+
+```
+
++ 对`map`和`multimap`示例:
+```cpp
+typedef pair<string, int> Data;
+class DataCompare {
+public:
+    bool operator()(const Data& lhs, 
+                    const Data& rhs) const {
+        return keyLess(lhs.first, rhs.first);
+    }
+    bool operator()(const Data& lhs,
+                    const Data::first_type& k) const {
+        return keyLess(lhs.first, k);
+    }
+    bool operator()(const Data::first_type& k,
+                    const Data& rhs) const {
+        return keyLess(k, rhs.first);
+    }
+private:
+    bool keyLess(const Data::first_type &k1,
+                 const Data::first_type &k2) const {
+        return k1 < k2;
+    }
+};
+
+vector<Data> vd;
+// 设置阶段
+sort(vd.begin(), vd.end(), DataCompare());
+string s;
+// ...
+if (binary_function(vd.begin(), vd.end(), s, DataCompare())) ...
+vector<Data>::iterator i = lower_bound(vd.begin(), vd.end(), DataCompare());
+if (i != vd.end() && !DataCompare()(s, *i))
+
+pair<vector<Data>::iterator,
+     vector<Data>::iterator> range = 
+     equal_range(vd.begin(), vd.end(), s, DataCompare());
+
+if (range.first != range.second) ...
+sort(vd.begin(), vd.end(), DataCompare());
+```
+
+### 24: 当效率至关重要的时候，请在`map::operator[]`和`map::insert`之间谨慎选择
++ 如果要更新一个已有的映射元素，则应该优先选择`operator[]`；但如果要添加一个新的元素，那么最好还是选择`insert`
++ 自己写一个兼具上面两种功能的接口:
+```cpp
+template<typename MapType,
+         typename KeyArgType,
+         typename ValueArgType>
+typename MapType::iterator
+efficientAddOrUpdate(MapType& m,
+                     const KeyArgType& k,
+                     const ValueArgType& k) {
+    typename MapType::iterator Ib = m.lower_bound(k);
+    if (Ib != m.end() && !(m.key_comp()(k, Ib->first))) {
+        Ib->second = v;
+        return Ib;
+    } else {
+        typedef typename MapType::value_type MVT;
+        // 此处使用了"提示"形式的`insert`
+        return m.insert(Ib, MVT(k, v));
+    }
+}
+```
+
+### 25: 熟悉非标准的散列容器(此条款过时)
++ 自从C++11开始,已经有`unordered_map, unordered_multimap, unordered_set, unordered_multiset`,所以不需要理会`hash_set, hash_multiset, hash_map, hash_multimap`这些第三方库.
