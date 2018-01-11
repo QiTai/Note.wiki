@@ -733,7 +733,7 @@ OutputIterator copy_if(InputIterator begin,
 ```
 
 ### 37: 使用`accumulate`或者`for_each`进行区间统计
-+ `accumulate, inner_product, adjacent_difference, partial_sum`位于<numeric>中
++ `accumulate, inner_product, adjacent_difference, partial_sum`位于`<numeric>`中
 ```cpp
 // 默认加和操作
 list<double> ld;
@@ -764,14 +764,80 @@ float product = accumulate(vf.begin(), vf.end(), 1.0f, multiplies<float>());
 # 第六章 函数子、函数子类、函数及其他
 
 ### 38: 遵循按值传递的原则来设计函数子类
++ 无论是C还是C++，都不允许将一个函数作为参数传递给另一个函数，相反，你必须传递函数指针
++ 函数指针是按值传递的
++ STL函数对象是函数指针的一种抽象和建模形式，所以，按照惯例，在STL中，函数对象在函数之间来回传递也是按值传递的,如下for_each算法
+```cpp
+template<class InputIterator,
+         class Function>
+Function
+for_each(InputIterator first,
+         InputIterator last,
+         Function f);
+```
++ 由于函数对象按值传递和返回，所以意味着：函数对象要小；必须是单态的，不能使用虚函数；为了避免以上两种限制，通常可以采用"Bridge Pattern"或称"Pimpl Idiom",如下:
+```cpp
+template<typename T>
+class BPFCImpl : public unary_function<T, void> {
+private:
+    Widget w;
+    int x;
+    ...
+    virtual ~BPFCImpl();
+    virtual void operator()(const T& val) const;
+friend class BPFC<T>;
+};
+template<typename T>
+class BPFC: public unary_function<T, void> {
+private:
+    BPFCImpl<T> *pImpl;
+public:
+    void operator()(const T& val) const {
+        pImpl->operator()(val);
+    }
+}
+```
 
 ### 39: 确保判别式是"纯函数"
++ 一个判别式(predicate)是一个返回值为bool类型（或者可以隐式地转换为bool类型）的函数.
++ 一个纯函数(pure function)是指返回值仅仅依赖于其参数的函数.
++ 判别式类(predicate class)是一个函数子类,它的operator()函数是一个判别式，**STL中凡是能够接受判别式的地方，就可以接受一个真正的判别式，也可以接受一个判别式类的对象**.
++ 反例这里略
++ 为了避免在这种语言实现细节上栽跟头，最简单方法在判别式中，将operator()函数声明为const,const成员函数不能修改类的成员数据,然而即使是const成员函数，也可以访问mutable数据成员,非const的局部static对象,非const的类static对象，名字空间域中的非const对象以及非const的全局对象,所以这些都是要避免的。
 
 ### 40: 若一个类是函数子，则应使它可配接
++ 先从代码看起
+```cpp
+list<Widget*> widgetPtrs;
+bool isInteresting(const Widget* pw);
+list<Widget*>::iterator i = find_if(widgetPtrs.begin(), widgetPtrs.end(), isInteresting); // 正确
+list<Widget*>::iterator i = find_if(widgetPtrs.begin(), widgetPtrs.end(), not1(isInteresting)); // 不能编译,因为isInterestin不是可配接的
+list<Widget*>::iterator i = find_if(widgetPtrs.begin(), 
+widgetPtrs.end(), not1(ptr_fun(isInteresting))); // 正确；但是从C++11开始ptr_fun已经被废弃了，用std::function
+```
++ `ptr_fun`是完成一些类型定义的工作，具体来讲是定义`argument_type, first_argument_type, second_argument_type, result_type`,而这些工作是类似`not1, not2, bind1st, bind2nd`的函数配接器需要的。
 
 ### 41: 理解`ptr_fun, mem_fun和mem_fun_ref`的来由
++ 本节的概念可以学习，然后这些函数均已在C++11中过时，C++17中移除,其中`ptr_fun`被`function`取代，`mem_fun,mem_fun_ref`被`mem_fn`取代
 
 ### 42: 确保`less<T>与operator<`具有相同的语义
++ 大多数情况下你应该有比特化std模板更好的选择，但是在偶尔的情形下，这样做也是合理的。例如，智能指针的作者通常希望他们的类能够像C++内置指针一样进行排序，所以，针对智能指针类的std::less特化版本并不少见
+```cpp
+namespace std{
+    template<typename T>
+    struct less<boost::shared_ptr<T> >:
+        public binary_function<boost::shared_ptr<T>,
+                               boost::shared_ptr<T>,
+                               bool> {
+
+        bool operator()(const boost::shared_ptr<T> &a,
+                        const boost::shared_ptr<T> &b) const {
+            return less<T*>()(a.get(), b.get());
+        }
+    };
+}
+```
++ C++允许程序做出一些合理的假设：比如说，假定复制构造函数总是完成复制的任务(8中举了反例)，假定取一个对象的地址会得到这个对象的指针（18举了反例),假定bind1st和not2这样的配接器可以被用到函数对象上；假定`less`默认总是通过`operator<`来实现。所以让`less`不调用`operator<`而去做别的事情，这会无端违背程序员的意愿，这与"the principle of least astonishment"的原则背道而驰，尽量避免
 
 # 第七章 在程序中使用STL
 
