@@ -1,4 +1,4 @@
-# 第1章 容器
+# 第一章 容器
 ### 2. 不要试图编写独立于容器类型的代码
 + 考虑到有时候不可避免的要从一种容器类型转换到另一种，你可以使用常规的方式来实现这种转变:使用封装技术。最简单的方式是通过对容器类型和其迭代器类型使用类型定义(`typedef`)
 ```cpp
@@ -255,7 +255,7 @@ vector<int> v;
     }
 }
 ```
-# 第二章: `vector`和`string`
+# 第二章 `vector`和`string`
 ### 13: `vector`和`string`优先于动态分配的数组
 
 ### 14: 使用`reserve`来避免不必要的重新分配
@@ -565,3 +565,228 @@ string fileData((istreambuf_iterator<char>(inputFile)),
                 istreambuf_iterator<char>());
 ```
 + 会高效很多，不同于`istream_iterator`使用`operatro>>`从输入流的缓冲区中读取下一个字符,而`istreambuf_iterator`直接从流的缓冲区中读取下一个字符`
+
+# 第五章 算法
+### 30: 确保目标区间足够大
++ 对于像`transform`这样的算法，如果要添加元素到STL,要用到`back_inserter, front_inserter, inserter, ostream_iterator`
+```cpp
+int transmogrify(int x);
+vector<int> results;
+results.reserve(results.size() + values.size());
+// inserting the return values at the end of results
+transform(values.begin(), values.end(), back_inserter(results), transmogrify);
+
+list<int> results;
+transform(values.rbegin(), values.rend(), front_inserter(results), transmogrify);
+
+vector<int> results;
+results.reserve(results.size() + values.size());
+transform(values.begin(), values.end(), inserter(results, results.begin() + result.size() / 2), transmogrify);
+```
++ 如果是修改原来的STL,保证目标区间足够大
+```cpp
+vector<int> values;
+vector<int> results;
+if (results.size() < values.size()) {
+    results.resize(values.size());
+}
+transform(values.begin(), values.end(), results.begin(), transmogrify);
+```
+
+### 31: 了解各种与排序有关的选择
++ 需要区分`stable_sort, sort, partial_sort, nth_element, stable_partition, partition` 
++ list是唯一需要排序却无法使用以上排序算法的容器(partition, stable_partition除外,因为这两个算法只要求双向迭代器就可以了），为此,list特别提供了sort成员函数;如果要运用以上其他算法，需要用间接手法.
+
+### 32: 如果确实需要删除元素，则需要在`remove`这一类算法之后调用`erase`
++ `remove`的声明如下，用`remove`从容器中删除元素，而容器中的元素数目却不会因此而减少;
+```cpp
+template<class ForwardIterator, class T>
+ForwardIterator remove(ForwardIterator first, ForwardIterator last, const T& value);
+```
++ `remove`返回的迭代器只想最后一个“不用被删除”的元素之后的元素,如果要真正删除，如下：
+```cpp
+vector<int> v;
+v.erase(remove(v.begin(), v.end(), 99), v.end());
+```
++ 事实上，`remove`和`erase`的配合如此紧密，以致它们合并起来融入到了`list`的`remove`成员函数中,这是STL中唯一一个名为`remove`并且确实删除了容器中元素的函数.(**feel awful, so asymmetric!**)
+```cpp
+list<int> li;
+li.remove(99);
+```
++ 类似`remove`算法的还有`remove_if, unique`，但是类似`list::remove`,`list::remove_if, list::unique`也会真的删除元素
+
+### 33: 对包含指针的容器使用`remove`这一类算法时要特别小心
++ 如果容器中存有的是原始指针,则使用`remove, erase`会导致内存泄露.
++ 1.使用`partition`算法
++ 2.进行`erase-remove`习惯之前，先把资源释放
++ 3.在容器中存放智能指针
+```cpp
+template<typename T>
+class RCSP { };
+typedef RCSP<Widget> RCSPW;
+vector<RCSPW> v;
+...
+v.push_back(RCSPW(new Widget));
+...
+v.erase(remove_if(v.begin(), v.end(), not1(mem_fun(&Widget::isCertified))), v.end());
+```
+
+### 34: 了解哪些算法要求使用排序的区间作为参数
++ 要求排序区间作为参数的算法有
+```cpp
+binary_search lower_bound upper_bound equal_range
+set_union set_intersection set_difference set_symmetric_difference
+merge inplace_merge includes
+```
++ 还有两个算法不一定要求排序，但是通常情况下会与排序区间一起使用
+```cpp
+unique unique_copy
+```
++ 还要确保传给算法的比较函数与排序所使用的比较函数一致
+
+### 35: 通过`mismatch`或`lexicographical_compare`实现简单的忽略大小写的字符串比较
++ 直接看代码:
+```cpp
+// Way I
+int ciCharCompare(char c1, char c2) {
+    int lc1 = tolower(static_cast<unsigned char>(c1));
+    int lc2 = tolower(static_cast<unsigned char>(c2));
+    if (lc1 < lc2) return -1;
+    if (lc1 > lc2) return 1;
+    return 0;
+}
+int ciStringCompareImpl(const string &s1,
+                        const string &s2) {
+    typedef pair<string::const_iterator,
+                 string::const_iterator> PSCI;
+    PSCI p = mismatch(s1.begin(), s1.end(), s2.begin(),
+             not2(ptr_fun(ciCharCompare)));
+    if (p.first == s1.end()) {
+        if (p.second == s2.end()) return 0;
+        else return -1;
+    }
+    return ciCharCompare(*p.first, *p.second);
+}
+int ciStringCompare(const string &s1,
+                    const string &s2) {
+    if (s1.size() <= s2.size())
+        return ciStringCompareImpl(s1, s2);
+    else
+        return -ciStringCompareImpl(s2, s1);
+}
+// Way II
+bool ciCharLess(char c1, char c2) {
+    return
+        tolower(static_cast<unsigned char>(c1)) <
+        tolower(static_cast<unsigend char>(c2));
+}
+bool ciStringCompare(const string &s1,
+                     const string &s2) {
+    return lexicographical_compare(s1.begin(), s1.end(),
+    s2.begin(), s2.end(), ciCharLess);
+}
+// Way III, not portable
+int ciStringCompare(const string &s1, const string &s2) {
+    return stricmp(s1.c_str(), s2.c_str());
+}
+```
+
+### 36: 理解`copy_if`算法的正确实现 
++ STL有11个包含`copy`的算法，然后就是没有`copy_if`(feel awful)
+```cpp
+copy copy_backward 
+replace_copy replace_copy_if 
+remove_copy remove_copy_if
+reverse_copy unique_copy rotate_copy
+partial_sort_copy unintialized_copy
+```
++ 这里先给一个**错误**的`copy_if`的实现:
+```cpp
+template<typename InputIterator,
+         typename OutputIterator,
+         typename Predicate>
+OutputIterator copy_if(InputIterator begin,
+                       InputIterator end,
+                       OutputIterator destBegin,
+                       Predicate p) {
+    return remove_copy_if(begin, end, destBegin, not1(p));
+}
+bool isDefective(const Widget &w);
+copy_if(widgets.begin(), widgets.end(), ostream_iterator<Widget>(cerr, "\n"), isDefective);
+```
++ 错误原因在于`not1`不能被直接应用到一个函数指针上，函数指针必须首先用`ptr_fun`进行转换。为了调用`copy_if`的这个实现,你传入的不仅是一个函数对象，而且还应该是一个可配接的函数对象，这个有点过分了,标准的STL算法从不要求他们的函数子(functor)必须是可配接的，所以`copy_if`也不能例外
++ 正确实现，可以加入自己的算法库：
+```cpp
+template<typename InputIterator,
+         typename OutputIterator,
+         typename Predicate>
+OutputIterator copy_if(InputIterator begin,
+                       InputIterator end,
+                       OutputIterator destBegin,
+                       Predicate p) {
+    while (begin != end) {
+        if (p(*begin)) *destBegin++ = *begin;
+        ++begin;
+    }
+    return destBegin;
+}
+```
+
+### 37: 使用`accumulate`或者`for_each`进行区间统计
++ `accumulate, inner_product, adjacent_difference, partial_sum`位于<numeric>中
+```cpp
+// 默认加和操作
+list<double> ld;
+double sum = accumulate(ld.begin(), ld.end(), 0.0);
+
+// accumulate只要求输入迭代器
+cout << "The sum of the ints on the standard input is" 
+     << accumulate(istream_iterator<int>(cin),
+                   istream_iterator<int>(),
+                   0);
+ 
+// 指定函数
+string::size_type
+stringLengthSum(string::size_type sumSoFar,
+                const string &s) {
+    return sumSoFar + s.size();
+}
+set<string> ss;
+string::size_type lengthSum = accumulate(ss.begin(),
+ss.end(), static_cast<string::size_type>(0), stringLengthSum);
+
+vector<float> vf;
+float product = accumulate(vf.begin(), vf.end(), 1.0f, multiplies<float>());
+```
++ `for_each`执行完返回的是它的函数
++ 最后留一个问题:*为什么for_each的函数参数允许有副作用,而accumulate的函数参数却不允许?*
+
+# 第六章 函数子、函数子类、函数及其他
+
+### 38: 遵循按值传递的原则来设计函数子类
+
+### 39: 确保判别式是"纯函数"
+
+### 40: 若一个类是函数子，则应使它可配接
+
+### 41: 理解`ptr_fun, mem_fun和mem_fun_ref`的来由
+
+### 42: 确保`less<T>与operator<`具有相同的语义
+
+# 第七章 在程序中使用STL
+
+### 43: 算法调用优先于手写的循环
+
+### 44: 容器的成员函数优于同名的算法
+
+### 45: 正确区分`count, find, binary_search, lower_bound, upper_bound和equal_range`
+
+### 46: 考虑使用函数对象而不是函数作为STL算法的参数
+
+### 47: 避免产生"只写型"(write-only)的代码
+
+### 48: 总是包含(#include)正确的头文件
+
+### 49: 学会分析与STL相关的编译器诊断信息
+
+### 50: 熟悉与STL相关的Web站点
