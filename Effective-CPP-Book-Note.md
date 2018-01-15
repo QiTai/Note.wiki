@@ -1,5 +1,3 @@
-#Note
-
 # Accustoming Yourself to C++
 
 ### Item1: View C++ as a federation of languages
