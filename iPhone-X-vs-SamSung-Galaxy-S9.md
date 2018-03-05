@@ -32,7 +32,7 @@
 + CNET's Jessica Dolcourt said, "Samsung's AR Emoji feature lacks the charm and verve of iPhone's animojis -- they came off as eerie and unfinished."
 + 速度方面不如iPhone X（但也仅次于iPhone X,且差距对日常的体验来讲，几乎没有多大区别，因为此款手机搭配的是最高端的高通骁龙845芯片）
 
-## Dependes on preference
+## Depends on preference
 + 处理器都是苹果和高通各自最高端芯片
 + iPhone X使用面部解锁/密码输入；S9使用虹膜解锁，保留了指纹
 
