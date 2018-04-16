@@ -1,12 +1,17 @@
-# Vim中文乱码
+# Vim及screen中文乱码
 + refer to [linux下vim中文乱码的解决方法](https://www.cnblogs.com/joeyupdo/archive/2013/03/03/2941737.html)
 + 在.vimrc中添加：
 ```linux
-  set fileencodings=utf-8,ucs-bom,gb18030,gbk,gb2312,cp936
-  set termencoding=utf-8
-  set encoding=utf-8
+set fileencodings=utf-8,ucs-bom,gb18030,gbk,gb2312,cp936
+set termencoding=utf-8
+set encoding=utf-8
 ```
-+ 同时不能用screen打开屏幕
++ 用screen要不乱码要添加如下命令到.screenrc
+```linux
+# Define Encoding
+defencoding UTF-8
+encoding UTF-8 UTF-8
+```
 
 # IPython及Linux Shell快捷键
 + refer to 《利用Python进行数据分析》56页
