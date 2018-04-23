@@ -14,6 +14,7 @@
 + FileZilla
 
 ### Dev Tools
++ Cygwin
 + GitHub or git shell
 + Visual Studio 2015
 + jdk & JetBrains for Java
