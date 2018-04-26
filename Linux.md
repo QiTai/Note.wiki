@@ -1,3 +1,12 @@
+# Moving Cursor on the command line
++ Ctrl + A : 移到command最左端
++ Ctrl + E : 移到command最右端
++ Ctrl + D : 往右端一个个删除
++ Ctrl + H : 往左端一个个删除
++ Ctrl + F : 往右走一个字符
++ Ctrl + B : 往左走一个字符
++ Ctrl + K : 删除剩余所有command
+
 # Vim及screen中文乱码
 + refer to [linux下vim中文乱码的解决方法](https://www.cnblogs.com/joeyupdo/archive/2013/03/03/2941737.html)
 + 在.vimrc中添加：
