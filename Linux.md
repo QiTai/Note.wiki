@@ -74,6 +74,7 @@ encoding UTF-8 UTF-8
 
 # grep
 + 在阅读代码时如何快速追踪某个关键词 `grep -n -H -R "REGISTER_LAYER_CREATOR" *`可以在caffe根目录下寻找所有出现REGISTER_LAYER_CREATOR的文件(-H)，并显示第几行(-n), -R递归查找
++ grep -F -f  file1 file2 功能：可以把文件2中存在文件1的行输出[如果文件1中没有重复的行，结果是对的！如果有重复的行，结果和没有重复的行是一样的！] refer to [grep -F](https://blog.csdn.net/zhuying_linux/article/details/7019132)
 
 # xargs
 + sudo find /tmp -name "*.pyc" | xargs rm -rf
