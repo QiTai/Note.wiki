@@ -32,8 +32,9 @@ encoding UTF-8 UTF-8
 + pidstat -r -p pid x: show resource usage of pid process per x second
 
 # screen like tmux
-+ screen : to start screen
++ screen -s xxx: to start a screen named xxx
 + Crtl + a : 相当与tmux的Ctrl + b，其他组合键类似
++ refer to [screen for more](https://www.cnblogs.com/mchina/archive/2013/01/30/2880680.html)
 
 # obtain CPUs/cores of unix server
 + cat /proc/cpuinfo | awk '/^processor/{print $3}' | tail -1
