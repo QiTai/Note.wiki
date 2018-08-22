@@ -1,5 +1,5 @@
 # Note
-
+### [Google C++ Code Style](https://zh-google-styleguide.readthedocs.io/en/latest/google-cpp-styleguide/)
 ### C++11 [右值引用与转移语义](https://www.ibm.com/developerworks/cn/aix/library/1307_lisl_c11/index.html)
 ### C++11 allows in-class initialization of non-static and non-const members!
 + Before C++11, we could only perform in-class initialization on static const members of integral or enumeration type.
