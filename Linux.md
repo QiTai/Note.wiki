@@ -7,6 +7,9 @@
 + Ctrl + B : 往左走一个字符
 + Ctrl + K : 删除剩余所有command
 
+# search history command
++ Ctrl + R
+
 # Vim及screen中文乱码
 + refer to [linux下vim中文乱码的解决方法](https://www.cnblogs.com/joeyupdo/archive/2013/03/03/2941737.html)
 + 在.vimrc中添加：
