@@ -1,3 +1,5 @@
+# Vim Moving Split Screen
++ Crtl + w + L, refer to [FYI](https://coolshell.cn/articles/1679.html)
 # Moving Cursor on the command line
 + Ctrl + A : 移到command最左端
 + Ctrl + E : 移到command最右端
