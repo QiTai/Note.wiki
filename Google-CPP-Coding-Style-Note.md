@@ -17,3 +17,5 @@
 ## 作用域
 ### 命名空间
  + 鼓励在`.cc`文件内使用匿名命名空间或`static`声明
+ + 禁止使用 using 指示（using-directive）
+ + 禁止使用内联命名空间（inline namespace）
