@@ -1,7 +1,6 @@
 ### Programming Language ###
 
 #### C++ ####
-+ Effective STL
 + STL源码剖析
 + Exceptional C++
 + More Exceptional C++
