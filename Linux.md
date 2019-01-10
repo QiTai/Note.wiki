@@ -1,5 +1,8 @@
-# Vim Moving Split Screen
+# Vim
+## Vim Moving Split Screen
 + Crtl + w + L, refer to [FYI](https://coolshell.cn/articles/1679.html)
++ Vim死机：问题在于Ctrl+s 在vim下作用为锁定屏幕，解锁按 Ctrl+q 就可以了
+
 # Moving Cursor on the command line
 + Ctrl + A : 移到command最左端
 + Ctrl + E : 移到command最右端
