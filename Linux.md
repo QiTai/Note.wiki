@@ -1,3 +1,6 @@
+# PS
++ ps -aux | awk '{print $2, $11}' | grep "xxx"  #a:显示所有程序 u:以用户为主的格式来显示 x:显示所有程序，不以终端机来区分
+
 # Vim
 ## Vim Moving Split Screen
 + Crtl + w + L, refer to [FYI](https://coolshell.cn/articles/1679.html)
