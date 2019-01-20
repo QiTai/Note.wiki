@@ -1,3 +1,7 @@
+# shawdowsocks
++ [install shawdscoks](https://www.linuxbabe.com/linux-server/setup-your-own-shadowsocks-server-on-debian-ubuntu-centos)
++ [mac start service](http://gnailuy.com/mac/2015/05/19/launchd-configuration-for-shadowsocks/)
+
 # PS
 + ps -aux | awk '{print $2, $11}' | grep "xxx"  #a:显示所有程序 u:以用户为主的格式来显示 x:显示所有程序，不以终端机来区分
 
