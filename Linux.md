@@ -1,3 +1,6 @@
+# Linux Find
++ [linux find command](https://www.tecmint.com/35-practical-examples-of-linux-find-command/)
+
 # shawdowsocks
 + [install shawdscoks](https://www.linuxbabe.com/linux-server/setup-your-own-shadowsocks-server-on-debian-ubuntu-centos)
 + [mac start service](http://gnailuy.com/mac/2015/05/19/launchd-configuration-for-shadowsocks/)
