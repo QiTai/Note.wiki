@@ -1,3 +1,8 @@
+# Linux Default Parameter
+> ${parameter:-word}
+   If parameter is unset or null, the expansion of word is substituted. 
+   Otherwise, the value of parameter is substituted.
+
 # Linux Find
 + [linux find command](https://www.tecmint.com/35-practical-examples-of-linux-find-command/)
 
