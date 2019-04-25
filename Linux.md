@@ -1,3 +1,8 @@
+# vim plugin for scala
++ download [Vundle](https://github.com/VundleVim/Vundle.vim) to manage vim plugin
++ download [vim-scala](https://github.com/QiTai/vim-scala) to get scala plugin, put vim-scala in ~/.vim/bundle/
++ done, enjoy the colored scala script!!!
+
 # Linux Default Parameter
 > ${parameter:-word}
    If parameter is unset or null, the expansion of word is substituted. 
