@@ -1,4 +1,15 @@
 # Note
+### 两个vector可以比较大小，按照函数lexicographical_compare来比较
+```cpp
+vector<int> a{1, 2, 3};
+vector<int> b{1, 3, 2};
+vector<int> c{9, 9};
+auto res = max(a, b); // res = {1, 3, 2};
+res = max(a, c); // res = {9, 9};
+auto res = lexicographical_compare(a.begin(), a.end(), b.begin(), b.end()); // res = true;
+auto res = lexicographical_compare(a.begin(), a.end(), c.begin(), c.end()); // res = false;
+```
+
 ### [Google C++ Code Style](https://zh-google-styleguide.readthedocs.io/en/latest/google-cpp-styleguide/)
 ### C++11 [右值引用与转移语义](https://www.ibm.com/developerworks/cn/aix/library/1307_lisl_c11/index.html)
 ### C++11 allows in-class initialization of non-static and non-const members!
