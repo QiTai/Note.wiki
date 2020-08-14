@@ -1,3 +1,6 @@
+# Use Awk to compare how many ids are co-existed in two files?
+`awk -F"\t" 'NR==FNR{map[$1]=1} NR>FNR{if(map[$1]==1) print $0}' 31602_stat 31602_subscirbe  | wc -l`
+
 # [The Top Linux Command](https://www.commandlinefu.com/commands/browse/sort-by-votes)
 
 # vim plugin for scala
