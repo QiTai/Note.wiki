@@ -1,5 +1,6 @@
 # Use Awk to compare how many ids are co-existed in two files?
 `awk -F"\t" 'NR==FNR{map[$1]=1} NR>FNR{if(map[$1]==1) print $0}' 31602_stat 31602_subscirbe  | wc -l`
++ condition NR==FNR is only true for the first file, as FNR resets back to 1 for the first line of each file but NR keeps on increasing
 
 # [The Top Linux Command](https://www.commandlinefu.com/commands/browse/sort-by-votes)
 
