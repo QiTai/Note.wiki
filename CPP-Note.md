@@ -1,4 +1,7 @@
 # Note
+### const auto* vs. const auto
++ http://www.nuonsoft.com/blog/2018/07/06/const-auto-versus-const-auto-for-pointer-types/
+
 ### 两个vector可以比较大小，按照函数lexicographical_compare来比较
 ```cpp
 vector<int> a{1, 2, 3};
