@@ -3,6 +3,7 @@
 ### About String
 + strcpy
 + strtok
++ strdup
 + sscanf
 ```c
 FILE *fp;
