@@ -1,4 +1,4 @@
-### Make simple tasks simple###
+### Make simple tasks simple
 + Uniform and universal initialization
 + Auto
 + Range-for
@@ -101,7 +101,7 @@ constexpr Point p1{1, 2};		//must be evaluated at compile time: ok
 constexpr Point p2{p1.y, abs(x)}; //ok?: is x is a constant expression?
 ```  
 
-### Simplify Resource management and error handling ###
+### Simplify Resource management and error handling
 + Resources
 	* A resource is something you acquire and must release (like file handle, lock, socket, other than memory)
 		* Release can (and should be implicit)
@@ -113,7 +113,7 @@ constexpr Point p2{p1.y, abs(x)}; //ok?: is x is a constant expression?
 	* Simplify interfaces
 	* Dont' waste cycles
 
-### C++ Basics ###
+### C++ Basics
 **value**	| `int, double, complex<double>, Date, ... `
 -------	    |         -------
 **handle**  | 	`vector, string, thread, Matrix, ...`
